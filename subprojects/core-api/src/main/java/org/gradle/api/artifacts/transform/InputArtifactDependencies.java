@@ -60,6 +60,7 @@ import java.lang.annotation.Target;
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.METHOD})
+@kotlin.annotation.Target(allowedTargets = kotlin.annotation.AnnotationTarget.PROPERTY)
 @Documented
 @InjectionPointQualifier(supportedTypes = FileCollection.class)
 public @interface InputArtifactDependencies {

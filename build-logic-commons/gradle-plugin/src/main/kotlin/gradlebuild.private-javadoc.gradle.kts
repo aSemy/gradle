@@ -50,6 +50,21 @@ val javadocReferencesClasspath = configurations.resolvable("javadocReferencesCla
     }
 }
 
+// Gradle's property annotations declare a kotlin.annotation.Target meta-annotation. Javadoc reads
+// the annotations of every type it resolves, and warns about an unknown enum constant when
+// kotlin-stdlib is missing, which -Werror below turns into a failure. The resolution above is
+// deliberately non-transitive, so a module that only references core-api for {@link} targets would
+// not otherwise see it.
+// Not every project applying this plugin has the distribution catalog, so look it up defensively.
+project.versionCatalogs.find { it.name == "libs" }
+    ?.findLibrary("kotlinStdlib")
+    ?.orElse(null)
+    ?.let { kotlinStdlib ->
+        dependencies {
+            "javadocReferences"(kotlinStdlib)
+        }
+    }
+
 tasks.withType<Javadoc>().configureEach {
     classpath += files(javadocReferencesClasspath)
     assert(name != "javadocAll") // This plugin should not be applied to the :docs project.

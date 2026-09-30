@@ -32,6 +32,7 @@ import org.gradle.cache.internal.ClassCacheFactory;
 import org.gradle.internal.deprecation.DeprecationLogger;
 import org.gradle.internal.reflect.PropertyAccessorType;
 import org.gradle.internal.reflect.annotations.AnnotationCategory;
+import org.gradle.internal.reflect.annotations.KotlinPropertyAnnotations;
 import org.gradle.internal.reflect.annotations.FunctionAnnotationMetadata;
 import org.gradle.internal.reflect.annotations.HasAnnotationMetadata;
 import org.gradle.internal.reflect.annotations.PropertyAnnotationMetadata;
@@ -299,9 +300,68 @@ public class DefaultTypeAnnotationMetadataStore implements TypeAnnotationMetadat
             processPropertyMethodAnnotations(method, methodBuilders, validationContext);
         }
 
+        mergeKotlinPropertyAnnotations(type, methods, methodBuilders, validationContext);
+
         ImmutableList<PropertyAnnotationMetadataBuilder> propertyBuilders = convertMethodToPropertyBuilders(methodBuilders);
         ImmutableMap<String, ImmutableMap<Class<? extends Annotation>, Annotation>> fieldAnnotationsByPropertyName = collectFieldAnnotations(type, validationContext);
         return mergePropertiesAndFieldMetadata(type, propertyBuilders, fieldAnnotationsByPropertyName, validationContext);
+    }
+
+    private static final String IGNORED_ANNOTATIONS_ON_KOTLIN_PROPERTY = "IGNORED_ANNOTATIONS_ON_KOTLIN_PROPERTY";
+
+    private void mergeKotlinPropertyAnnotations(Class<?> type, Method[] methods, Map<String, PropertyAnnotationMetadataBuilder> methodBuilders, TypeValidationContext validationContext) {
+        for (Method method : methods) {
+            visitKotlinPropertyAnnotationCarrier(type, method, methodBuilders, validationContext);
+        }
+        // For an interface, the Kotlin compiler puts the carriers into the nested DefaultImpls class instead.
+        if (type.isInterface()) {
+            for (Class<?> nestedType : type.getDeclaredClasses()) {
+                if (nestedType.getSimpleName().equals("DefaultImpls")) {
+                    for (Method method : nestedType.getDeclaredMethods()) {
+                        visitKotlinPropertyAnnotationCarrier(type, method, methodBuilders, validationContext);
+                    }
+                }
+            }
+        }
+    }
+
+    private void visitKotlinPropertyAnnotationCarrier(Class<?> type, Method carrier, Map<String, PropertyAnnotationMetadataBuilder> methodBuilders, TypeValidationContext validationContext) {
+        if (!KotlinPropertyAnnotations.isAnnotationCarrier(carrier)) {
+            return;
+        }
+        ImmutableMap<Class<? extends Annotation>, Annotation> annotations = collectRelevantAnnotations(carrier, propertyAnnotationCategories);
+        if (annotations.isEmpty()) {
+            return;
+        }
+        String getterName = KotlinPropertyAnnotations.getterNameFor(carrier);
+        PropertyAnnotationMetadataBuilder metadataBuilder = methodBuilders.get(getterName);
+        if (metadataBuilder == null) {
+            reportIgnoredAnnotationsOnKotlinProperty(type, getterName, annotations, validationContext);
+            return;
+        }
+        for (Annotation annotation : annotations.values()) {
+            metadataBuilder.declareAnnotation(annotation);
+        }
+    }
+
+    private void reportIgnoredAnnotationsOnKotlinProperty(Class<?> type, String getterName, ImmutableMap<Class<? extends Annotation>, Annotation> annotations, TypeValidationContext validationContext) {
+        String propertyName = KotlinPropertyAnnotations.propertyNameFor(getterName);
+        validationContext.visitTypeError(problem ->
+            problem
+                .withAnnotationType(type)
+                .id(problem.getGradleGroup().getPluginValidation().problemId("Incorrect annotations on Kotlin property"))
+                .contextualLabel(
+                    String.format(
+                        "Kotlin property '%s' without corresponding getter has been annotated with %s",
+                        propertyName,
+                        simpleAnnotationNames(annotations.keySet().stream())
+                    )
+                )
+                .documentedAt(userManual("validation_problems", IGNORED_ANNOTATIONS_ON_KOTLIN_PROPERTY.toLowerCase(Locale.ROOT)))
+                .details("Annotations on Kotlin properties are only used if there's a corresponding getter for the property")
+                .solution("Rename the property so that it has a getter following the JavaBeans naming convention")
+                .solution("Remove the annotations on '" + propertyName + "'")
+        );
     }
 
     private ImmutableSortedSet<FunctionAnnotationMetadata> extractFunctionsFrom(Class<?> type, Map<MethodSignature, FunctionAnnotationMetadataBuilder> methodBuilders, TypeValidationContext validationContext) {
@@ -467,6 +527,9 @@ public class DefaultTypeAnnotationMetadataStore implements TypeAnnotationMetadat
     }
 
     private boolean shouldIgnore(Method method) {
+        if (KotlinPropertyAnnotations.isAnnotationCarrier(method)) {
+            return true;
+        }
         if (method.isSynthetic()) {
             return true;
         }

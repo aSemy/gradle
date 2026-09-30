@@ -22,6 +22,8 @@ dependencies {
     api(projects.stdlibJavaExtensions)
     api(projects.toolingApi)
 
+    compileOnlyApi(libs.kotlinStdlib)
+
     api(libs.jspecify)
     api(libs.groovy)
     api(libs.guava)

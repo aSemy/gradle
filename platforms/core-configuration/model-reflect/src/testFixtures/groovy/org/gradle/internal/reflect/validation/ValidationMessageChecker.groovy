@@ -216,6 +216,15 @@ trait ValidationMessageChecker {
             .render()
     }
 
+    String ignoredAnnotationOnKotlinProperty(@DelegatesTo(value = IgnoredAnnotationOnKotlinProperty, strategy = Closure.DELEGATE_FIRST) Closure<?> spec = {}) {
+        def config = display(IgnoredAnnotationOnKotlinProperty, 'ignored_annotations_on_kotlin_property', spec)
+        config.description("without corresponding getter has been annotated with @${config.annotation}")
+            .reason("Annotations on Kotlin properties are only used if there's a corresponding getter for the property.")
+            .solution("Rename the property so that it has a getter following the JavaBeans naming convention")
+            .solution("Remove the annotations on '${config.property}'")
+            .render()
+    }
+
     String incompatibleAnnotations(@DelegatesTo(value = IncompatibleAnnotations, strategy = Closure.DELEGATE_FIRST) Closure<?> spec = {}) {
         IncompatibleAnnotations config = incompatibleAnnotationsConfig(spec)
         config.render()
@@ -485,6 +494,24 @@ trait ValidationMessageChecker {
         }
 
         IgnoredAnnotationOnField annotatedWith(String annotation) {
+            this.annotation = annotation
+            this
+        }
+    }
+
+    static class IgnoredAnnotationOnKotlinProperty extends ValidationMessageDisplayConfiguration<IgnoredAnnotationOnKotlinProperty> {
+        String annotation
+
+        @Override
+        String getPropertyIntro() {
+            'Kotlin property'
+        }
+
+        IgnoredAnnotationOnKotlinProperty(ValidationMessageChecker checker) {
+            super(checker)
+        }
+
+        IgnoredAnnotationOnKotlinProperty annotatedWith(String annotation) {
             this.annotation = annotation
             this
         }

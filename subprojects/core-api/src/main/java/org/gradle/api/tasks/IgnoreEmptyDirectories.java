@@ -30,8 +30,7 @@ import java.lang.annotation.Target;
  * resulting snapshot.
  *
  * <p>This annotation should be attached to the getter method in Java or the property in Groovy.
- * In Kotlin, use the {@code get:} use-site target to attach it to the property getter, for example {@code @get:IgnoreEmptyDirectories}.
- * This also works on abstract properties, where the annotation without a use-site target does not compile.
+ * In Kotlin, attach it to the property.
  * Annotations on setters or just the field in Java are ignored.</p>
  *
  * <p>This annotation can be used with the following annotations:</p>
@@ -51,5 +50,6 @@ import java.lang.annotation.Target;
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.METHOD, ElementType.FIELD})
+@kotlin.annotation.Target(allowedTargets = kotlin.annotation.AnnotationTarget.PROPERTY)
 public @interface IgnoreEmptyDirectories {
 }

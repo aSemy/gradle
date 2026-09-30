@@ -27,8 +27,7 @@ import java.lang.annotation.Target;
  * The file or directory belongs to another task.</p>
  *
  * <p>This annotation should be attached to the getter method or the field for the property.
- * In Kotlin, use the {@code get:} use-site target to attach it to the property getter, for example {@code @get:Destroys}.
- * This also works on abstract properties, where the annotation without a use-site target does not compile.</p>
+ * In Kotlin, attach it to the property.</p>
  *
  * <p>This will cause the task to have exclusive access to this file or directory while running.  This means
  * that other tasks that either create or consume this file (by specifying the file or directory as an input
@@ -40,5 +39,6 @@ import java.lang.annotation.Target;
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.METHOD, ElementType.FIELD})
+@kotlin.annotation.Target(allowedTargets = kotlin.annotation.AnnotationTarget.PROPERTY)
 public @interface Destroys {
 }

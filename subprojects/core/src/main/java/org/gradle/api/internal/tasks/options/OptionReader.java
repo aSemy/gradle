@@ -20,6 +20,7 @@ import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ListMultimap;
 import com.google.common.reflect.TypeToken;
 import org.gradle.api.provider.Provider;
+import org.gradle.internal.reflect.annotations.KotlinPropertyAnnotations;
 import org.gradle.api.tasks.options.Option;
 import org.gradle.api.tasks.options.OptionValues;
 import org.gradle.internal.reflect.JavaMethod;
@@ -188,7 +189,14 @@ public class OptionReader {
     }
 
     private Option findOption(Method method) {
+        if (KotlinPropertyAnnotations.isAnnotationCarrier(method)) {
+            // A carrier holds the annotations of a Kotlin property; it is picked up via that property's getter below.
+            return null;
+        }
         Option option = method.getAnnotation(Option.class);
+        if (option == null) {
+            option = kotlinPropertyOption(method);
+        }
         if (option != null) {
             if (Modifier.isStatic(method.getModifiers())) {
                 throw new OptionValidationException(String.format("@Option on static method '%s' not supported in class '%s'.",
@@ -196,6 +204,17 @@ public class OptionReader {
             }
         }
         return option;
+    }
+
+    /**
+     * An annotation written on a Kotlin property without a use-site target lands on a synthetic
+     * carrier method rather than on the getter.
+     *
+     * @see KotlinPropertyAnnotations
+     */
+    private static @Nullable Option kotlinPropertyOption(Method method) {
+        Method carrier = KotlinPropertyAnnotations.findCarrier(method.getDeclaringClass(), method.getName());
+        return carrier == null ? null : carrier.getAnnotation(Option.class);
     }
 
     private static List<JavaMethod<Object, ?>> loadValueMethodForOption(Class<?> declaredClass) {

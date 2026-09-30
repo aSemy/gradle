@@ -1002,6 +1002,121 @@ class DefaultTypeAnnotationMetadataStoreTest extends Specification implements Va
         assertFunctions ArrayList, [:]
     }
 
+    @Issue("https://github.com/gradle/gradle/issues/28459")
+    def "reads property annotations from a Kotlin property annotation carrier method"() {
+        expect:
+        assertProperties TypeWithPropertyAnnotationCarrier, [
+            foo: [(TYPE): Large]
+        ]
+    }
+
+    @Issue("https://github.com/gradle/gradle/issues/28459")
+    def "reads property annotations from a carrier on an interface's DefaultImpls class"() {
+        expect:
+        assertProperties InterfaceWithPropertyAnnotationCarrier, [
+            foo: [(TYPE): Large]
+        ]
+    }
+
+    @Issue("https://github.com/gradle/gradle/issues/28459")
+    def "reads property annotations from a carrier for an is-getter"() {
+        expect:
+        assertProperties TypeWithIsGetterPropertyAnnotationCarrier, [
+            enabled: [(TYPE): Large]
+        ]
+    }
+
+    @SuppressWarnings("GroovyUnusedDeclaration")
+    private static class TypeWithIsGetterPropertyAnnotationCarrier {
+        boolean isEnabled() { true }
+
+        @Large
+        static void isEnabled$annotations() {}
+    }
+
+    @Issue("https://github.com/gradle/gradle/issues/28459")
+    def "prefers the getter annotation over the Kotlin property annotation"() {
+        expect:
+        assertProperties TypeWithConflictingGetterAndPropertyAnnotation, [
+            foo: [(TYPE): Small]
+        ], [
+            strict(conflictingAnnotationsMessage { property('foo').inConflict('Small', 'Large').includeLink() })
+        ]
+    }
+
+    @SuppressWarnings("GroovyUnusedDeclaration")
+    private static class TypeWithConflictingGetterAndPropertyAnnotation {
+        @Small
+        String getFoo() { "foo" }
+
+        @Large
+        static void getFoo$annotations() {}
+    }
+
+    @Issue("https://github.com/gradle/gradle/issues/28459")
+    def "prefers the Kotlin property annotation over the field annotation"() {
+        expect:
+        assertProperties TypeWithConflictingFieldAndPropertyAnnotation, [
+            foo: [(TYPE): Large]
+        ], [
+            strict(conflictingAnnotationsMessage { property('foo').inConflict('Large', 'Small').includeLink() })
+        ]
+    }
+
+    @SuppressWarnings("GroovyUnusedDeclaration")
+    private static class TypeWithConflictingFieldAndPropertyAnnotation {
+        @Small
+        private String foo = "foo"
+
+        String getFoo() { foo }
+
+        @Large
+        static void getFoo$annotations() {}
+    }
+
+    @Issue("https://github.com/gradle/gradle/issues/28459")
+    @Issue("https://github.com/gradle/gradle/issues/16712")
+    def "warns about a Kotlin property annotation without a corresponding getter"() {
+        expect:
+        assertProperties TypeWithPropertyAnnotationCarrierWithoutGetter, [:], [
+            strict(ignoredAnnotationOnKotlinProperty {
+                type(TypeWithPropertyAnnotationCarrierWithoutGetter.canonicalName).property('isAvailable')
+                annotatedWith('Large')
+                includeLink()
+            })
+        ]
+    }
+
+    @SuppressWarnings("GroovyUnusedDeclaration")
+    private static class TypeWithPropertyAnnotationCarrierWithoutGetter {
+        // Not an is-getter: it does not return a boolean, so Gradle sees a function, not a property.
+        String isAvailable() { "yes" }
+
+        @Large
+        static void isAvailable$annotations() {}
+    }
+
+    @SuppressWarnings("GroovyUnusedDeclaration")
+    private interface InterfaceWithPropertyAnnotationCarrier {
+        String getFoo()
+
+        // The Kotlin compiler puts carriers for interface properties into a nested DefaultImpls class.
+        static class DefaultImpls {
+            @Large
+            static void getFoo$annotations() {}
+        }
+    }
+
+    @SuppressWarnings("GroovyUnusedDeclaration")
+    private static class TypeWithPropertyAnnotationCarrier {
+        String getFoo() { "foo" }
+
+        // This is the shape the Kotlin compiler emits for annotations on a property,
+        // except that the real one is also synthetic.
+        @Large
+        static void getFoo$annotations() {}
+    }
+
     void assertProperties(Class<?> type, Map<String, Map<AnnotationCategory, ?>> expectedProperties, List<String> expectedErrors = []) {
         def metadata = store.getTypeAnnotationMetadata(type)
         def actualPropertyNames = metadata.propertiesAnnotationMetadata*.propertyName.sort()

@@ -223,6 +223,31 @@ RegularFileProperty inputFile             // property — has an implicit getter
 private RegularFileProperty inputFile     // field — the annotation is ignored
 ----
 
+[[ignored_annotations_on_kotlin_property]]
+=== Annotations on a Kotlin property without a getter
+
+You annotated a Kotlin property, but the property has no getter that Gradle recognizes.
+Gradle derives properties from getters, so a Kotlin property is only picked up when it compiles
+to a `getX()` method, or to an `isX()` method returning `boolean`.
+
+The usual cause is an `is`-prefixed property whose type is not a boolean:
+
+[source,kotlin]
+----
+@Input
+abstract val isAvailable: Property<Boolean>   // compiles to isAvailable(), which returns Property<Boolean>
+----
+
+`isAvailable()` does not return `boolean`, so it is not a getter and the annotation is ignored.
+Rename the property so that it has a getter following the JavaBeans naming convention, or remove
+the annotation:
+
+[source,kotlin]
+----
+@Input
+abstract val available: Property<Boolean>     // compiles to getAvailable()
+----
+
 [[ignored_annotations_on_method]]
 === Annotation on unexpected method
 

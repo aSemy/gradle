@@ -332,7 +332,7 @@ import org.gradle.api.tasks.InputDirectory
 
 abstract class GenerateReportTask : DefaultTask() {
 
-    @get:InputDirectory
+    @InputDirectory
     abstract val sourceDirectory: DirectoryProperty
 
 }
@@ -373,10 +373,10 @@ import org.gradle.api.tasks.OutputFile
 
 abstract class GenerateReportTask : DefaultTask() {
 
-    @get:InputDirectory
+    @InputDirectory
     abstract val sourceDirectory: DirectoryProperty
 
-    @get:OutputFile
+    @OutputFile
     abstract val reportFile: RegularFileProperty
 
 }
@@ -792,7 +792,24 @@ When a task with an @OutputFile-annotated property is executed, Gradle will chec
 |Used with `@InputFiles`, `@InputDirectory` or `@Classpath` to instruct Gradle to normalize line endings when calculating up-to-date checks or build cache keys
 |===
 
-Note that in Kotlin the annotations are prefixed with `get:`, so `@InputFile` becomes `@get:InputFile`.
+In Kotlin, apply these annotations to the property:
+
+[source,kotlin]
+----
+@InputFile
+abstract val configFile: RegularFileProperty
+----
+
+An annotation that takes more than one argument must pass them by name when applied to a Kotlin
+property. This affects link:{javadocPath}/org/gradle/api/tasks/options/Option.html[`@Option`]:
+
+[source,kotlin]
+----
+@Option(option = "message", description = "The message to write")   // <1>
+@Input
+abstract val message: Property<String>
+----
+<1> `@Option("message", "The message to write")` does not compile.
 
 ====
 include::sample[dir="snippets/reference/task-development/implementingCustomTasks-allTypes/kotlin",files="build.gradle.kts[tags=all-types]"]

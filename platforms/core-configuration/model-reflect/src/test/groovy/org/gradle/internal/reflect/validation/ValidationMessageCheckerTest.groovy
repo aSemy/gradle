@@ -285,6 +285,28 @@ ${validationMessage("missing_annotation")}
 """
     }
 
+    def "tests output of ignoredAnnotationOnKotlinProperty"() {
+        when:
+        render ignoredAnnotationOnKotlinProperty {
+            type('Bear').property('claws')
+            annotatedWith("Harmless")
+            includeLink()
+        }
+
+        then:
+        outputEquals """
+Type 'Bear' Kotlin property 'claws' without corresponding getter has been annotated with @Harmless.
+
+Reason: Annotations on Kotlin properties are only used if there's a corresponding getter for the property.
+
+Possible solutions:
+  1. Rename the property so that it has a getter following the JavaBeans naming convention.
+  2. Remove the annotations on 'claws'.
+
+${validationMessage("ignored_annotations_on_kotlin_property")}
+"""
+    }
+
     def "tests output of ignoredAnnotationOnField"() {
         when:
         render ignoredAnnotationOnField {

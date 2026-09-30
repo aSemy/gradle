@@ -59,6 +59,7 @@ import org.gradle.internal.instantiation.PropertyRoleAnnotationHandler;
 import org.gradle.internal.logging.text.TreeFormatter;
 import org.gradle.internal.reflect.ClassDetails;
 import org.gradle.internal.reflect.ClassInspector;
+import org.gradle.internal.reflect.annotations.KotlinPropertyAnnotations;
 import org.gradle.internal.reflect.JavaPropertyReflectionUtil;
 import org.gradle.internal.reflect.JavaReflectionUtil;
 import org.gradle.internal.reflect.MethodSet;
@@ -755,7 +756,26 @@ abstract class AbstractClassGenerator implements ClassGenerator {
 
         @Nullable
         public <A extends Annotation> A findAnnotation(Class<A> type) {
-            return ofNullable(backingFieldAnnotationOf(type)).orElseGet(() -> getterAnnotationOf(type));
+            return ofNullable(backingFieldAnnotationOf(type))
+                .orElseGet(() -> ofNullable(getterAnnotationOf(type))
+                    .orElseGet(() -> kotlinPropertyAnnotationOf(type)));
+        }
+
+        /**
+         * A Kotlin annotation written without a use-site target lands on neither the getter nor the
+         * backing field, but on a synthetic carrier method.
+         *
+         * @see KotlinPropertyAnnotations
+         */
+        @Nullable
+        private <A extends Annotation> A kotlinPropertyAnnotationOf(Class<A> type) {
+            if (mainGetter == null) {
+                // A property with no getter at all, such as a setter-only one; there is nothing to carry.
+                return null;
+            }
+            Method getter = mainGetter.method;
+            Method carrier = KotlinPropertyAnnotations.findCarrier(getter.getDeclaringClass(), getter.getName());
+            return carrier == null ? null : carrier.getAnnotation(type);
         }
 
         private <A extends Annotation> A getterAnnotationOf(Class<A> type) {
@@ -1346,6 +1366,11 @@ abstract class AbstractClassGenerator implements ClassGenerator {
         }
 
         private void validateMethod(Method method, PropertyAccessorType accessorType, Class<? extends Annotation> annotationType, List<Class<? extends Annotation>> matches) {
+            if (KotlinPropertyAnnotations.isAnnotationCarrier(method)) {
+                // A carrier holds the annotations of a Kotlin property. It is static by construction, so
+                // the checks below would reject it; the property is validated through its getter instead.
+                return;
+            }
             if (method.getAnnotation(annotationType) == null) {
                 return;
             }
@@ -1448,6 +1473,10 @@ abstract class AbstractClassGenerator implements ClassGenerator {
                     serviceInjectionProperties.add(property);
                     return true;
                 }
+            }
+            if (property.kotlinPropertyAnnotationOf(annotation) != null) {
+                serviceInjectionProperties.add(property);
+                return true;
             }
             return false;
         }
