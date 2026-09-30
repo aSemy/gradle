@@ -107,8 +107,8 @@ class CachedKotlinTaskExecutionIntegrationTest extends AbstractIntegrationSpec i
 
             @CacheableTask
             open class CustomTask() : DefaultTask() {
-                @get:InputFile @get:PathSensitive(PathSensitivity.NONE) var inputFile: File? = null
-                @get:OutputFile var outputFile: File? = null
+                @InputFile @PathSensitive(PathSensitivity.NONE) var inputFile: File? = null
+                @OutputFile var outputFile: File? = null
                 @TaskAction fun doSomething() {
                     outputFile!!.apply {
                         parentFile.mkdirs()

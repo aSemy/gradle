@@ -1,9 +1,9 @@
 // tag::fixed[]
 abstract class MyCopyTask : DefaultTask() { // <1>
 
-    @get:InputDirectory abstract val source: DirectoryProperty // <2>
+    @InputDirectory abstract val source: DirectoryProperty // <2>
 
-    @get:OutputDirectory abstract val destination: DirectoryProperty // <2>
+    @OutputDirectory abstract val destination: DirectoryProperty // <2>
 
     @get:Inject abstract val fs: FileSystemOperations // <3>
 

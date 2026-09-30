@@ -1,9 +1,9 @@
 // tag::provider-get-task-setup[]
 abstract class MyTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val myInput: Property<String>
 
-    @get:OutputFile
+    @OutputFile
     abstract val myOutput: RegularFileProperty
 
     @TaskAction

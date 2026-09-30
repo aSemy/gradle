@@ -1,12 +1,12 @@
 // tag::avoid-this[]
 abstract class BadCalculatorTask : DefaultTask() { // <1>
-    @get:Input
+    @Input
     abstract val first: Property<Int>
 
-    @get:Input
+    @Input
     abstract val second: Property<Int>
 
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction

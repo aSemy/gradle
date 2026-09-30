@@ -175,7 +175,7 @@ class ConfigurationCacheReadOnlyIntegrationTest extends AbstractConfigurationCac
 
         buildKotlinFile """
         abstract class TaskWithLazyProperty: DefaultTask() {
-            @get:Input
+            @Input
             val lazyValue: String by lazy {
                 this.project.name
             }

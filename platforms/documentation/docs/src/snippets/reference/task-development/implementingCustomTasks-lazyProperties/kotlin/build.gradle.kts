@@ -5,7 +5,7 @@ abstract class MyTask : DefaultTask() {
     var myEagerProperty: String = "default value"
 
     // Use Gradle managed properties instead
-    @get:Input
+    @Input
     abstract val myLazyProperty: Property<String>
 
     @TaskAction

@@ -43,15 +43,15 @@ tasks.named("incrementalReverse") { mustRunAfter("originalInputs", "updateInputs
 
 // tag::incremental-task[]
 abstract class IncrementalReverseTask : DefaultTask() {
-    @get:Incremental
-    @get:PathSensitive(PathSensitivity.NAME_ONLY)
-    @get:InputDirectory
+    @Incremental
+    @PathSensitive(PathSensitivity.NAME_ONLY)
+    @InputDirectory
     abstract val inputDir: DirectoryProperty
 
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDir: DirectoryProperty
 
-    @get:Input
+    @Input
     abstract val inputProperty: Property<String>
 
     @TaskAction

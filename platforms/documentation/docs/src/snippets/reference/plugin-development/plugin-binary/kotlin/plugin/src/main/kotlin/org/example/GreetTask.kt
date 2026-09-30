@@ -10,10 +10,10 @@ import org.gradle.work.DisableCachingByDefault
 
 @DisableCachingByDefault(because = "Not worth caching")
 abstract class GreetTask : DefaultTask() {
-    @get:Input      // <1>
+    @Input      // <1>
     abstract val message: Property<String>
 
-    @get:OutputFile // <2>
+    @OutputFile // <2>
     abstract val outputFile: RegularFileProperty
 
     @TaskAction     // <3>

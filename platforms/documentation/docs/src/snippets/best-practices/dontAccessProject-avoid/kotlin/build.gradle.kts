@@ -1,7 +1,7 @@
 // tag::avoid-this[]
 abstract class VersionTask : DefaultTask() {
 
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
     @TaskAction

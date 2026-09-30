@@ -31,10 +31,10 @@ abstract class PluginGreetingTask : DefaultTask() {
         private val logger = Logging.getLogger(PluginGreetingTask::class.java)  // <3>
     }
 
-    @get:Internal
+    @Internal
     abstract val service: Property<GreetingService>
 
-    @get:Input
+    @Input
     abstract val greeting: Property<String>
 
     @TaskAction

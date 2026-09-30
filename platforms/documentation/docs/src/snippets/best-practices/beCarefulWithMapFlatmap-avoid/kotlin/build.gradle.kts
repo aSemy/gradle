@@ -1,7 +1,7 @@
 // tag::common-tasks[]
 // Task that generates a file
 abstract class GeneratorTask : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction
@@ -12,10 +12,10 @@ abstract class GeneratorTask : DefaultTask() {
 
 // Task that consumes the generated file
 abstract class ConsumerTask : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val inputFile: RegularFileProperty
 
-    @get:Input
+    @Input
     abstract val inputContent: Property<String>
 
     @TaskAction
@@ -43,11 +43,11 @@ tasks.register<ConsumerTask>("consumeEager") {
 abstract class ProducerTask @Inject constructor(
     objectFactory: ObjectFactory
 ) : DefaultTask() {
-    @get:Internal
+    @Internal
     val someDirectory = objectFactory.directoryProperty()
 
     // This property is DERIVED via map - not directly annotated
-    @get:OutputFile
+    @OutputFile
     val outputFile = someDirectory.map { it.file("output.txt") }
 
     @TaskAction

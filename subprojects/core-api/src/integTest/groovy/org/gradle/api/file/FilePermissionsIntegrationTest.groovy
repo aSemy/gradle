@@ -27,10 +27,10 @@ class FilePermissionsIntegrationTest extends AbstractIntegrationSpec {
 
         buildKotlinFile << """
             abstract class Producer : DefaultTask() {
-                @get:Input
+                @Input
                 abstract val permissions: Property<String>
 
-                @get:OutputFile
+                @OutputFile
                 abstract val outputFile: RegularFileProperty
 
                 @TaskAction
@@ -41,10 +41,10 @@ class FilePermissionsIntegrationTest extends AbstractIntegrationSpec {
             }
 
             abstract class Consumer : DefaultTask() {
-                @get:Input
+                @Input
                 abstract val message: Property<Int>
 
-                @get:OutputFile
+                @OutputFile
                 abstract val outputFile: RegularFileProperty
 
                 @get:Inject

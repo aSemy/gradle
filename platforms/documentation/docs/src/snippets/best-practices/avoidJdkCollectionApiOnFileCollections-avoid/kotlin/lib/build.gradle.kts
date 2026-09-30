@@ -10,7 +10,7 @@ dependencies {
 
 // tag::avoid-this[]
 abstract class FileCounterTask: DefaultTask() {
-    @get:InputFiles
+    @InputFiles
     abstract val countMe: ConfigurableFileCollection
 
     @TaskAction

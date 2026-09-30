@@ -91,7 +91,7 @@ class ConfigurationCacheGracefulDegradationIntegrationTest extends AbstractConfi
             @get:Inject
             abstract val degradationController: ConfigurationCacheDegradationController
 
-            @get:Input
+            @Input
             val lazyValue: String by lazy {
                 this.project.name
             }

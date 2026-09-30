@@ -23,10 +23,10 @@ val currentVersionInfo = tasks.register<CurrentVersionInfo>("currentVersionInfo"
 sourceSets.main.get().output.dir(currentVersionInfo.map { it.versionInfoFile.get().asFile.parentFile })
 
 abstract class CurrentVersionInfo : DefaultTask() {
-    @get:Input
+    @Input
     abstract val version: Property<String>
 
-    @get:OutputFile
+    @OutputFile
     abstract val versionInfoFile: RegularFileProperty
 
     @TaskAction

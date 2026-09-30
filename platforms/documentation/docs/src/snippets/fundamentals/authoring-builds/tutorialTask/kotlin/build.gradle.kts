@@ -50,7 +50,7 @@ tasks.register<CreateFileTask>("createFileTask")
 // tag::default[]
 // tag::class[]
 abstract class CreateAFileTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val fileText: Property<String>
 
     @Input

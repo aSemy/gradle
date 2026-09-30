@@ -2,25 +2,25 @@
 abstract class AllTypes : DefaultTask() {
 
     //inputs
-    @get:Input
+    @Input
     abstract val inputString: Property<String>
-    @get:InputFile
+    @InputFile
     abstract val inputFile: RegularFileProperty
-    @get:InputDirectory
+    @InputDirectory
     abstract val inputDirectory: DirectoryProperty
-    @get:InputFiles
+    @InputFiles
     abstract val inputFileCollection: ConfigurableFileCollection
-    @get:Classpath
+    @Classpath
     abstract val inputClasspath: ConfigurableFileCollection
 
     // outputs
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDirectory: DirectoryProperty
-    @get:OutputFiles
+    @OutputFiles
     abstract val outputFiles: ConfigurableFileCollection
-    @get:OutputDirectories
+    @OutputDirectories
     abstract val outputDirectories: ConfigurableFileCollection
 }
 // end::all-types[]

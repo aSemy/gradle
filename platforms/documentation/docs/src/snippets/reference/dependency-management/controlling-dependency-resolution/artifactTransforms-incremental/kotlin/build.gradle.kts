@@ -6,8 +6,8 @@ abstract class CountLoc : TransformAction<TransformParameters.None> {
     @get:Inject                                                         // <1>
     abstract val inputChanges: InputChanges
 
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    @get:InputArtifact
+    @PathSensitive(PathSensitivity.RELATIVE)
+    @InputArtifact
     abstract val input: Provider<FileSystemLocation>
 
     override

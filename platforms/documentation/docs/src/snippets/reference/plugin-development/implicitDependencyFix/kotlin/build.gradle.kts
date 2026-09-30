@@ -4,7 +4,7 @@ plugins {
 
 abstract class Consumer : DefaultTask() {
 
-    @get:InputFiles
+    @InputFiles
     abstract val inputFile: ConfigurableFileCollection
 
     @TaskAction

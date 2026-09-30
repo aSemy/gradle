@@ -1,7 +1,7 @@
 // tag::common-tasks[]
 // Task that generates a file
 abstract class GeneratorTask : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction
@@ -12,10 +12,10 @@ abstract class GeneratorTask : DefaultTask() {
 
 // Task that consumes the generated file
 abstract class ConsumerTask : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val inputFile: RegularFileProperty
 
-    @get:Input
+    @Input
     abstract val inputContent: Property<String>
 
     @TaskAction
@@ -43,7 +43,7 @@ tasks.register<ConsumerTask>("consumeLazy") {
 // tag::eager-property[]
 abstract class LegacyTask : DefaultTask() {
     // Old-style eager property (before Provider API)
-    @get:OutputDirectory
+    @OutputDirectory
     lateinit var destinationDir: File
 
     @TaskAction
@@ -78,10 +78,10 @@ tasks.register<ConsumerTask>("consumeChained") {
 abstract class ProducerTask @Inject constructor(
     objectFactory: ObjectFactory
 ) : DefaultTask() {
-    @get:Internal
+    @Internal
     val someDirectory = objectFactory.directoryProperty()
 
-    @get:OutputFile
+    @OutputFile
     val outputFile = someDirectory.map { it.file("output.txt") }
 
     @TaskAction
@@ -103,7 +103,7 @@ tasks.register<Sync>("consumeDerivedSync") {
 // tag::direct-annotation[]
 abstract class DirectProducerTask : DefaultTask() {
     // Directly annotated property - not derived
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction

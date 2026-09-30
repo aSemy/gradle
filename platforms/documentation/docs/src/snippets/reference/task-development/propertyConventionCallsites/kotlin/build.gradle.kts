@@ -23,7 +23,7 @@ tasks.withType<GreetingTask>().configureEach {
 abstract class GreetingTask : DefaultTask() {
     // tag::convention-callsites-from-constructor[]
     // setting convention from constructor
-    @get:Input
+    @Input
     abstract val guest: Property<String>
 
     init {

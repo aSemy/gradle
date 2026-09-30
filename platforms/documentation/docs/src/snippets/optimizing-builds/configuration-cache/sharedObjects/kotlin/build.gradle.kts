@@ -3,10 +3,10 @@ class StateObject {
 }
 
 abstract class StatefulTask : DefaultTask() {
-    @get:Internal
+    @Internal
     var stateObject: StateObject? = null
 
-    @get:Internal
+    @Internal
     var strings: List<String>? = null
 }
 

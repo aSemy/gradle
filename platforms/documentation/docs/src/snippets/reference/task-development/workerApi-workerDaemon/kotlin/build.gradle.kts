@@ -20,7 +20,7 @@ abstract class ReverseFile @Inject constructor(val fileSystemOperations: FileSys
 }
 
 abstract class ReverseFiles @Inject constructor(private val workerExecutor: WorkerExecutor) : SourceTask() {
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDir: DirectoryProperty
 
     @TaskAction

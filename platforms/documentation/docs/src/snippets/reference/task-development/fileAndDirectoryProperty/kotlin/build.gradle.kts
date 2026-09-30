@@ -1,11 +1,11 @@
 // A task that generates a source file and writes the result to an output directory
 abstract class GenerateSource : DefaultTask() {
     // The configuration file to use to generate the source file
-    @get:InputFile
+    @InputFile
     abstract val configFile: RegularFileProperty
 
     // The directory to write source files to
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDir: DirectoryProperty
 
     @TaskAction

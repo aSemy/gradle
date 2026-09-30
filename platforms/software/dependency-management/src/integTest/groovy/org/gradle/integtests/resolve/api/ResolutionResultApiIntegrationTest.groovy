@@ -1143,13 +1143,13 @@ org:bar:1.0:runtime
         """
             abstract class TraverseTask : DefaultTask() {
 
-                @get:Input
+                @Input
                 abstract val resolutionResult: Property<ResolutionResult>
 
-                @get:Input
+                @Input
                 abstract val callback: Property<(ResolvedComponentResult, ResolvedVariantResult) -> String>
 
-                @get:OutputFile
+                @OutputFile
                 abstract val outputFile: RegularFileProperty
 
                 @TaskAction

@@ -1181,11 +1181,11 @@ class GradleKotlinDslIntegrationTest : AbstractKotlinIntegrationTest() {
             import org.gradle.api.tasks.*
 
             abstract class PrintInputToFile : DefaultTask() {
-                @get:Internal
+                @Internal
                 abstract val inputSource: Property<String>
-                @get:Input
+                @Input
                 val input = { inputSource.get() }
-                @get:OutputFile
+                @OutputFile
                 abstract val outputFile: RegularFileProperty
 
                 @TaskAction fun run() {

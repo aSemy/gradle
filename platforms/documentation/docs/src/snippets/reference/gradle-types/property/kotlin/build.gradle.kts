@@ -15,7 +15,7 @@ println(simpleMessageProvider.get())
 
 // tag::introduction[]
 abstract class MyIntroTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val configuration: Property<String>
 
     @TaskAction
@@ -34,7 +34,7 @@ tasks.register("myIntroTask", MyIntroTask::class) {
 // Property
 // tag::prop-managed[]
 abstract class MyPropertyTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val messageProperty: Property<String> // message property
 
     @TaskAction

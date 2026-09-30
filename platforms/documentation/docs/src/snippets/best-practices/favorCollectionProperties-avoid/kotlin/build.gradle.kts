@@ -1,6 +1,6 @@
 // tag::setup[]
 abstract class WriteVersion : DefaultTask() { // <1>
-    @get:OutputFile
+    @OutputFile
     abstract val versionFile: RegularFileProperty
 
     @TaskAction
@@ -16,7 +16,7 @@ val writeVersion = tasks.register<WriteVersion>("writeVersion") {
 
 // tag::avoid-this[]
 abstract class Report : DefaultTask() {
-    @get:Input
+    @Input
     abstract val messages: Property<Collection<String>> // <1>
 
     @TaskAction

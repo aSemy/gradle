@@ -7,7 +7,7 @@ import org.gradle.api.tasks.TaskAction
 abstract class PrintVersion : DefaultTask() {
 
     // Configuration code
-    @get:Input
+    @Input
     abstract val version: Property<String>
 
     // Execution code

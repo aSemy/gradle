@@ -40,7 +40,7 @@ class ConfigurationCacheBuildOptionsIntegrationTest extends AbstractConfiguratio
         def configurationCache = newConfigurationCacheFixture()
         buildKotlinFile """
             abstract class PrintString : DefaultTask() {
-                @get:Input
+                @Input
                 abstract val string: Property<String>
                 @TaskAction
                 fun printString() {
@@ -48,7 +48,7 @@ class ConfigurationCacheBuildOptionsIntegrationTest extends AbstractConfiguratio
                 }
             }
             abstract class ProduceString : DefaultTask() {
-                @get:OutputFile
+                @OutputFile
                 abstract val outputFile: RegularFileProperty
                 @TaskAction
                 fun printString() {
@@ -123,7 +123,7 @@ class ConfigurationCacheBuildOptionsIntegrationTest extends AbstractConfiguratio
             val stringProvider = providers
                 .$operator("string")
             abstract class PrintString @Inject constructor(objects: ObjectFactory) : DefaultTask() {
-                @get:Input
+                @Input
                 val string: Property<String> = objects.property<String>().convention("absent")
                 @TaskAction
                 fun printString() {
@@ -182,8 +182,8 @@ class ConfigurationCacheBuildOptionsIntegrationTest extends AbstractConfiguratio
             val stringProvider = providers
                 .$operator("string")
             abstract class PrintString : DefaultTask() {
-                @get:Input
-                @get:Optional
+                @Input
+                @Optional
                 abstract val string: Property<String>
                 @TaskAction
                 fun printString() {
@@ -349,7 +349,7 @@ class ConfigurationCacheBuildOptionsIntegrationTest extends AbstractConfiguratio
 
             abstract class TaskA : DefaultTask() {
 
-                @get:Input
+                @Input
                 abstract val threadPoolSize: Property<Int>
 
                 @TaskAction
@@ -494,7 +494,7 @@ class ConfigurationCacheBuildOptionsIntegrationTest extends AbstractConfiguratio
 
             abstract class PrintLn : DefaultTask() {
 
-                @get:Input
+                @Input
                 abstract val message: Property<String>
 
                 @TaskAction
@@ -688,7 +688,7 @@ class ConfigurationCacheBuildOptionsIntegrationTest extends AbstractConfiguratio
 
             abstract class TaskA : DefaultTask() {
 
-                @get:Input
+                @Input
                 abstract val threadPoolSize: Property<Int>
 
                 @TaskAction
@@ -927,7 +927,7 @@ class ConfigurationCacheBuildOptionsIntegrationTest extends AbstractConfiguratio
         """
             abstract class Greet : DefaultTask() {
 
-                @get:Input
+                @Input
                 abstract val greeting: Property<String>
 
                 @TaskAction

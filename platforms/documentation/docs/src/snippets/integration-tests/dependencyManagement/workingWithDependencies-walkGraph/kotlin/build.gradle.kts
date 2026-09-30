@@ -17,7 +17,7 @@ tasks.register<DependencyGraphWalk>("walkDependencyGraph") {
 
 abstract class DependencyGraphWalk: DefaultTask() {
 
-    @get:Input
+    @Input
     abstract val rootComponent: Property<ResolvedComponentResult>
 
     @TaskAction

@@ -1,6 +1,6 @@
 // tag::avoid-this[]
 abstract class MyTask : DefaultTask() {
-    @get:Input
+    @Input
     lateinit var computationResult: String
     @TaskAction
     fun run() {

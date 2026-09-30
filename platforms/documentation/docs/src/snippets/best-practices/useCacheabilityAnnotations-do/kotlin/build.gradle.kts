@@ -1,13 +1,13 @@
 // tag::do-this[]
 @CacheableTask // <1>
 abstract class GoodCalculatorTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val first: Property<Int>
 
-    @get:Input
+    @Input
     abstract val second: Property<Int>
 
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction

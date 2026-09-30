@@ -1,6 +1,6 @@
 // tag::setup[]
 abstract class WriteVersion : DefaultTask() { // <1>
-    @get:OutputFile
+    @OutputFile
     abstract val versionFile: RegularFileProperty
 
     @TaskAction
@@ -16,7 +16,7 @@ val writeVersion = tasks.register<WriteVersion>("writeVersion") {
 
 // tag::do-this[]
 abstract class Report : DefaultTask() {
-    @get:Input
+    @Input
     abstract val messages: ListProperty<String> // <1>
 
     @TaskAction

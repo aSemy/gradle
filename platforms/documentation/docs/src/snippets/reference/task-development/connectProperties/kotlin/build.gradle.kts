@@ -7,7 +7,7 @@ interface MessageExtension {
 // A task that displays a greeting
 abstract class Greeting : DefaultTask() {
     // Configurable by the user
-    @get:Input
+    @Input
     abstract val greeting: Property<String>
 
     // Read-only property calculated from the greeting

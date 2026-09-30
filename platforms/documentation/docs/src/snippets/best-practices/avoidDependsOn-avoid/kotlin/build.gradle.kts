@@ -1,9 +1,9 @@
 // tag::depended-upon-task-setup[]
 abstract class SimplePrintingTask : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val messageFile: RegularFileProperty
 
-    @get:OutputFile
+    @OutputFile
     abstract val audienceFile: RegularFileProperty
 
     @TaskAction // <1>
@@ -21,10 +21,10 @@ tasks.register<SimplePrintingTask>("helloWorld") { // <2>
 
 // tag::avoid-this[]
 abstract class SimpleTranslationTask : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val messageFile: RegularFileProperty
 
-    @get:OutputFile
+    @OutputFile
     abstract val translatedFile: RegularFileProperty
 
     init {

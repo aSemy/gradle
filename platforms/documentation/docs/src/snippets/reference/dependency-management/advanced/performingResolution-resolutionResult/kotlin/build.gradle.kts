@@ -22,10 +22,10 @@ dependencies {
 // tag::define-graph-traversal-task[]
 abstract class GenerateDot : DefaultTask() {
 
-    @get:Input
+    @Input
     abstract val rootComponent: Property<ResolvedComponentResult>
 
-    @get:Input
+    @Input
     abstract val rootVariant: Property<ResolvedVariantResult>
 
     @TaskAction

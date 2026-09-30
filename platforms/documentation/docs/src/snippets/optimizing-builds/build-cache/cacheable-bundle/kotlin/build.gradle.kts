@@ -5,7 +5,7 @@ plugins {
 // Fake NPM task that would normally execute npm with its provided arguments
 abstract class NpmTask : DefaultTask() {
 
-    @get:Input
+    @Input
     val args = project.objects.listProperty<String>()
 
     @get:Inject

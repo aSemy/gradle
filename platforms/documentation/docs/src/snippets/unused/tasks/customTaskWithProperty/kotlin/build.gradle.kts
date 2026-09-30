@@ -1,6 +1,6 @@
 // tag::add-property[]
 abstract class GreetingTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val greeting: Property<String>
 
     init {

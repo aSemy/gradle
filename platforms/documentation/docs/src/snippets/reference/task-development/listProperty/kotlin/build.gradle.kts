@@ -1,5 +1,5 @@
 abstract class Producer : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction
@@ -12,7 +12,7 @@ abstract class Producer : DefaultTask() {
 }
 
 abstract class Consumer : DefaultTask() {
-    @get:InputFiles
+    @InputFiles
     abstract val inputFiles: ListProperty<RegularFile>
 
     @TaskAction

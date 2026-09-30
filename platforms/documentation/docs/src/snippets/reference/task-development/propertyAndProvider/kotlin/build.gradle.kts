@@ -1,5 +1,5 @@
 abstract class Greeting : DefaultTask() { // <1>
-    @get:Input
+    @Input
     abstract val greeting: Property<String> // <2>
 
     @Internal

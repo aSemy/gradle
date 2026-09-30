@@ -2,10 +2,10 @@
 // tag::task[]
 abstract class GreetingFileTask : DefaultTask() {
 
-    @get:InputFiles
+    @InputFiles
     abstract val source: RegularFileProperty
 
-    @get:OutputFile
+    @OutputFile
     abstract val destination: RegularFileProperty
 
     @TaskAction

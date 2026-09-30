@@ -26,7 +26,7 @@ abstract class PrintBuildResultPlugin : Plugin<Project> {
 abstract class BuildResultPrinter : FlowAction<BuildResultPrinter.Parameters> {
 
     interface Parameters : FlowParameters {
-        @get:Input
+        @Input
         val buildResult: Property<BuildWorkResult>
     }
 

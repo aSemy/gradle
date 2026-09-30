@@ -35,13 +35,13 @@ class ConfigurationCacheSupportedKotlinTypesIntegrationTest extends AbstractConf
             class Bean(val field : $type)
 
             abstract class FooTask : DefaultTask() {
-                @get:Internal
+                @Internal
                 val field : $type = $reference
-                @get:Internal
+                @Internal
                 abstract val propField : Property<$type>
-                @get:Internal
+                @Internal
                 val bean : Bean = Bean($reference)
-                @get:Internal
+                @Internal
                 abstract val propBean : Property<Bean>
 
                 @TaskAction
@@ -82,7 +82,7 @@ class ConfigurationCacheSupportedKotlinTypesIntegrationTest extends AbstractConf
             $declaration
 
             abstract class FooTask : DefaultTask() {
-                @get:Internal
+                @Internal
                 abstract val objectField: Property<Any>
 
                 @TaskAction
@@ -127,7 +127,7 @@ class ConfigurationCacheSupportedKotlinTypesIntegrationTest extends AbstractConf
                     const val NAME = "companion"
                 }
 
-                @get:Internal
+                @Internal
                 abstract val objectField: Property<Any>
 
                 @TaskAction
@@ -172,7 +172,7 @@ class ConfigurationCacheSupportedKotlinTypesIntegrationTest extends AbstractConf
             }
 
             abstract class FooTask : DefaultTask() {
-                @get:Internal
+                @Internal
                 abstract val objectField: Property<Any>
 
                 @TaskAction

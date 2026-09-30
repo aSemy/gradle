@@ -8,10 +8,10 @@ import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
 
 abstract class GreetTask : DefaultTask() {
-    @get:Input      // <1>
+    @Input      // <1>
     abstract val message: Property<String>
 
-    @get:OutputFile // <2>
+    @OutputFile // <2>
     abstract val outputFile: RegularFileProperty
 
     @TaskAction     // <3>

@@ -30,8 +30,8 @@ tasks.integTest {
 
 // tag::distributionDirInput[]
 abstract class DistributionLocationProvider : CommandLineArgumentProvider {  // <1>
-    @get:InputDirectory
-    @get:PathSensitive(PathSensitivity.RELATIVE)  // <2>
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)  // <2>
     abstract val distribution: DirectoryProperty
 
     override fun asArguments(): Iterable<String> =
@@ -49,7 +49,7 @@ tasks.integTest {
 
 // tag::ignoreSystemProperties[]
 abstract class CiEnvironmentProvider : CommandLineArgumentProvider {
-    @get:Internal  // <1>
+    @Internal  // <1>
     abstract val agentNumber: Property<String>
 
     override fun asArguments(): Iterable<String> =

@@ -24,15 +24,15 @@ abstract class SlackBuildFlowAction : FlowAction<SlackBuildFlowAction.Params> {
      */
     interface Params : FlowParameters {
         /** Slack bot token used to authenticate API requests */
-        @get:Input
+        @Input
         val token: Property<String>
 
         /** Slack channel ID or name to send the message to */
-        @get:Input
+        @Input
         val channel: Property<String>
 
         /** Flag indicating whether the build failed */
-        @get:Input
+        @Input
         val buildFailed: Property<Boolean>
     }
 

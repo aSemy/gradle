@@ -14,7 +14,7 @@ tasks.register<Copy>("copyReport") {
 // end::copy-single-file-example[]
 
 abstract class MyReportTask : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction
@@ -28,7 +28,7 @@ val myReportTask = tasks.register<MyReportTask>("myReportTask") {
 }
 
 abstract class MyArchiveTask : DefaultTask() {
-    @get:InputDirectory
+    @InputDirectory
     abstract val dirToArchive: DirectoryProperty
 }
 

@@ -176,7 +176,7 @@ class WorkerExecutorParametersKotlinIntegrationTest extends AbstractIntegrationS
             import org.gradle.workers.WorkerExecutor
 
             interface TestParameters : WorkParameters {
-                @get:Input
+                @Input
                 val workInput: $propertyType
             }
 
@@ -195,10 +195,10 @@ class WorkerExecutorParametersKotlinIntegrationTest extends AbstractIntegrationS
                 @get:Inject
                 abstract val workerExecutor: WorkerExecutor
 
-                @get:Input
+                @Input
                 abstract val taskInput: $propertyType
 
-                @get:OutputFile
+                @OutputFile
                 abstract val outputFile: RegularFileProperty
 
                 @TaskAction

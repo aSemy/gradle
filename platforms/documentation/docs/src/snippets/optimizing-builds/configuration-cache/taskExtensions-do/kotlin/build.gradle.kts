@@ -2,7 +2,7 @@ version = "1.0"
 
 // tag::do[]
 abstract class ReleaseTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val banner: Property<String> // <1>
 
     @TaskAction

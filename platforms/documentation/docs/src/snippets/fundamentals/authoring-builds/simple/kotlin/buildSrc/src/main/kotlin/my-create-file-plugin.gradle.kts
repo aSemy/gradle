@@ -1,6 +1,6 @@
 @DisableCachingByDefault(because = "Not worth caching")
 abstract class CreateFileTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val fileText: Property<String>
 
     @Input

@@ -7,7 +7,7 @@ plugins {
 
 abstract class TaskThatRequiresJavaExecutable : DefaultTask() {
 
-    @get:Internal
+    @Internal
     abstract val javaExecutable: RegularFileProperty
 
     @get:Inject
@@ -35,7 +35,7 @@ val TaskContainer.sampleTask
 
 abstract class TaskThatRequiresJavaHome : DefaultTask() {
 
-    @get:Internal
+    @Internal
     abstract val javaHome: DirectoryProperty
 
     @get:Inject
@@ -64,7 +64,7 @@ val TaskContainer.anotherSampleTask
 
 abstract class TaskThatRequiresJavaCompiler : DefaultTask() {
 
-    @get:Internal
+    @Internal
     abstract val javaCompilerExecutable: RegularFileProperty
 
     @get:Inject

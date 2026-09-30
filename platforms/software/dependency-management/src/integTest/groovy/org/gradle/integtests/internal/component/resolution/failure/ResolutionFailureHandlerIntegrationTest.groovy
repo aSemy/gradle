@@ -1257,7 +1257,7 @@ class ResolutionFailureHandlerIntegrationTest extends AbstractIntegrationSpec {
     private String forceConsumerResolution() {
         return """
             abstract class ForceResolution : DefaultTask() {
-                @get:InputFiles
+                @InputFiles
                 abstract val resolvedFiles: ConfigurableFileCollection
             }
 

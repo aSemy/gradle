@@ -31,7 +31,7 @@ class ManagedFilePropertyKotlinInterOpIntegrationTest extends AbstractFileProper
             import ${OutputFile.name}
 
             abstract class ProducerTask: DefaultTask() {
-                @get:OutputFile
+                @OutputFile
                 abstract val outFile: RegularFileProperty
 
                 @TaskAction
@@ -51,7 +51,7 @@ class ManagedFilePropertyKotlinInterOpIntegrationTest extends AbstractFileProper
             import ${Nested.name}
 
             abstract class ProducerTask: DefaultTask() {
-                @get:Nested
+                @Nested
                 abstract val params: Params
 
                 @TaskAction

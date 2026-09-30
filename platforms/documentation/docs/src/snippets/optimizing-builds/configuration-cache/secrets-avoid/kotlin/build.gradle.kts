@@ -1,6 +1,6 @@
 // tag::avoid[]
 abstract class PublishArtifactTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val apiToken: Property<String>
 
     @TaskAction

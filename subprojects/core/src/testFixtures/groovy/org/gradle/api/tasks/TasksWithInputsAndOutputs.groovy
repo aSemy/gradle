@@ -58,9 +58,9 @@ trait TasksWithInputsAndOutputs {
     def kotlinTaskTypeWithOutputFileProperty() {
         buildKotlinFile << """
             abstract class FileProducer: DefaultTask() {
-                @get:OutputFile
+                @OutputFile
                 abstract val output: RegularFileProperty
-                @get:Input
+                @Input
                 var content = "content" // set to empty string to delete file
 
                 @TaskAction

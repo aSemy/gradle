@@ -997,7 +997,7 @@ class NestedInputIntegrationTest extends AbstractIntegrationSpec implements Dire
     def "nested Kotlin #type is validated with error"() {
         buildKotlinFile << """
             abstract class CustomTask : DefaultTask() {
-                @get:Nested
+                @Nested
                 var my$type: $type = $producer
 
                 @TaskAction

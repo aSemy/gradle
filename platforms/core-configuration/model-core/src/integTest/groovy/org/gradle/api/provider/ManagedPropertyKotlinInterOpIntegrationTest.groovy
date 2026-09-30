@@ -34,17 +34,17 @@ class ManagedPropertyKotlinInterOpIntegrationTest extends AbstractPropertyKotlin
             import ${Internal.name}
 
             abstract class SomeTask: DefaultTask() {
-                @get:Internal
+                @Internal
                 abstract val flag: Property<Boolean>
-                @get:Internal
+                @Internal
                 abstract val message: Property<String>
-                @get:Internal
+                @Internal
                 abstract val number: Property<Double>
-                @get:Internal
+                @Internal
                 abstract val list: ListProperty<Int>
-                @get:Internal
+                @Internal
                 abstract val set: SetProperty<Int>
-                @get:Internal
+                @Internal
                 abstract val map: MapProperty<Int, Boolean>
 
                 @TaskAction

@@ -13,7 +13,7 @@ dependencies {
 // tag::file-resolution-task[]
 abstract class ResolveFiles : DefaultTask() {
 
-    @get:InputFiles
+    @InputFiles
     abstract val files: ConfigurableFileCollection
 
     @TaskAction
@@ -39,10 +39,10 @@ data class ArtifactDetails(
 
 abstract class ResolveArtifacts : DefaultTask() {
 
-    @get:Input
+    @Input
     abstract val details: ListProperty<ArtifactDetails>
 
-    @get:InputFiles
+    @InputFiles
     abstract val files: ListProperty<File>
 
     fun from(artifacts: Provider<Set<ResolvedArtifactResult>>) {

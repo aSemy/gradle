@@ -27,21 +27,21 @@ abstract class NpmTask : DefaultTask() {
 @CacheableTask                                       // <1>
 abstract class BundleTask : NpmTask() {
 
-    @get:Internal                                    // <2>
+    @Internal                                    // <2>
     override val args
         get() = super.args
 
 
-    @get:InputDirectory
-    @get:SkipWhenEmpty
-    @get:PathSensitive(PathSensitivity.RELATIVE)     // <3>
+    @InputDirectory
+    @SkipWhenEmpty
+    @PathSensitive(PathSensitivity.RELATIVE)     // <3>
     abstract val scripts: DirectoryProperty
 
-    @get:InputFiles
-    @get:PathSensitive(PathSensitivity.RELATIVE)     // <4>
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)     // <4>
     abstract val configFiles: ConfigurableFileCollection
 
-    @get:OutputFile
+    @OutputFile
     abstract val bundle: RegularFileProperty
 
     init {

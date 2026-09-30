@@ -1,8 +1,8 @@
 abstract class MyCopyTask : DefaultTask() {
 
-    @get:InputDirectory abstract val source: DirectoryProperty
+    @InputDirectory abstract val source: DirectoryProperty
 
-    @get:OutputDirectory abstract val destination: DirectoryProperty
+    @OutputDirectory abstract val destination: DirectoryProperty
 
     @get:Inject abstract val fs: FileSystemOperations
 

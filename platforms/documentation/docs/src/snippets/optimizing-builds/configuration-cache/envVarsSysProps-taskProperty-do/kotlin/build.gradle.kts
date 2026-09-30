@@ -1,8 +1,8 @@
 abstract class StampBuildTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val buildNumber: Property<String>
 
-    @get:OutputFile
+    @OutputFile
     abstract val output: RegularFileProperty
 
     @TaskAction

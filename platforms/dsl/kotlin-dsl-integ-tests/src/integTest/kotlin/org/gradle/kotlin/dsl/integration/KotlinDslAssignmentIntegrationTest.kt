@@ -118,9 +118,9 @@ class KotlinDslAssignmentIntegrationTest : AbstractKotlinIntegrationTest() {
     fun projectScriptContentFor(outputFilePath: String): String =
         """
         abstract class MyTask : DefaultTask() {
-            @get:Input
+            @Input
             abstract val input: Property<String>
-            @get:OutputFile
+            @OutputFile
             abstract val output: RegularFileProperty
 
             @TaskAction
@@ -170,19 +170,19 @@ class KotlinDslAssignmentIntegrationTest : AbstractKotlinIntegrationTest() {
     val projectScriptContentForAllPossiblePropertyTypes =
         """
             abstract class MyTask : DefaultTask() {
-                @get:Input
+                @Input
                 abstract val input: Property<String>
-                @get:Input
+                @Input
                 abstract val mapInput: MapProperty<String, String>
-                @get:Input
+                @Input
                 abstract val setInput: SetProperty<String>
-                @get:Input
+                @Input
                 abstract val listInput: ListProperty<String>
-                @get:InputDirectory
+                @InputDirectory
                 abstract val dirInput: DirectoryProperty
-                @get:Internal
+                @Internal
                 abstract val fileCollectionInput: ConfigurableFileCollection
-                @get:OutputFile
+                @OutputFile
                 abstract val fileOutput: RegularFileProperty
 
                 @TaskAction

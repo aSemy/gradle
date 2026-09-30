@@ -739,7 +739,7 @@ final class DeclarativeDSLCustomDependenciesExtensionsSpec extends AbstractInteg
                 val api: DependencyCollector
                 val implementation: DependencyCollector
 
-                @get:Nested
+                @Nested
                 val customPlatform: CustomPlatformDependencyModifier
 
                 abstract class CustomPlatformDependencyModifier : DependencyModifier() {

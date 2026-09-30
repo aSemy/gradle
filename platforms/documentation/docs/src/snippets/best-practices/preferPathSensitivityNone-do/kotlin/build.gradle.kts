@@ -1,14 +1,14 @@
 abstract class AnimalSearchTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val find: Property<String>
 
     // tag::do-this[]
-    @get:InputFile
-    @get:PathSensitive(PathSensitivity.NONE) // <1>
+    @InputFile
+    @PathSensitive(PathSensitivity.NONE) // <1>
     abstract val candidatesFile: RegularFileProperty
     // end::do-this[]
 
-    @get:OutputFile
+    @OutputFile
     abstract val resultsFile: RegularFileProperty
 
     @TaskAction

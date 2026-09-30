@@ -574,7 +574,7 @@ class ArtifactTransformEdgeCasesIntegrationTest extends AbstractIntegrationSpec 
             }
 
             abstract class ShapeTransform : TransformAction<TransformParameters.None> {
-                @get:InputArtifact
+                @InputArtifact
                 abstract val inputArtifact: Provider<FileSystemLocation>
 
                 override fun transform(outputs: TransformOutputs) {
@@ -583,7 +583,7 @@ class ArtifactTransformEdgeCasesIntegrationTest extends AbstractIntegrationSpec 
             }
 
             abstract class ColorTransform : TransformAction<TransformParameters.None> {
-                @get:InputArtifact
+                @InputArtifact
                 abstract val inputArtifact: Provider<FileSystemLocation>
 
                 override fun transform(outputs: TransformOutputs) {

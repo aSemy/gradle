@@ -11,17 +11,17 @@ plugins {
 // tag::artifact-transform-minify[]
 abstract class Minify : TransformAction<Minify.Parameters> {   // <1>
     interface Parameters : TransformParameters {               // <2>
-        @get:Input
+        @Input
         var keepClassesByArtifact: Map<String, Set<String>>
 // end::artifact-transform-minify[]
-        @get:Input
+        @Input
         var timestamp: Long
 // tag::artifact-transform-minify[]
 
     }
 
-    @get:PathSensitive(PathSensitivity.NAME_ONLY)
-    @get:InputArtifact
+    @PathSensitive(PathSensitivity.NAME_ONLY)
+    @InputArtifact
     abstract val inputArtifact: Provider<FileSystemLocation>
 
     override

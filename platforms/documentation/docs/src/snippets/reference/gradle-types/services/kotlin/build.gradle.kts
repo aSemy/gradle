@@ -174,10 +174,10 @@ abstract class MyArchiveOperationsTask
     private val archiveOperations: ArchiveOperations,
     private val fs: FileSystemOperations
 ) : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val archiveFile: RegularFileProperty
 
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
     @TaskAction
@@ -345,7 +345,7 @@ apply<CounterPlugin>()
 abstract class PrintJavaVersionTask
 @Inject constructor(toolchains: JavaToolchainService) : DefaultTask() {
 
-    @get:Nested
+    @Nested
     abstract val launcher: Property<JavaLauncher>
 
     init {

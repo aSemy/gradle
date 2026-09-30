@@ -31,7 +31,7 @@ class NestedBeanKotlinInterOpIntegrationTest extends AbstractNestedBeanLanguageI
             import ${Internal.name}
 
             interface Params {
-                @get:Internal
+                @Internal
                 val flag: Property<Boolean>
             }
         """
@@ -41,7 +41,7 @@ class NestedBeanKotlinInterOpIntegrationTest extends AbstractNestedBeanLanguageI
             import ${Nested.name}
 
             abstract class SomeTask: DefaultTask() {
-                @get:Nested
+                @Nested
                 abstract val params: Params
 
                 @TaskAction

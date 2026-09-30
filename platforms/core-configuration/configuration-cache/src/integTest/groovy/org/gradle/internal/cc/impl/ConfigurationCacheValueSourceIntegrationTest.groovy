@@ -155,10 +155,10 @@ class ConfigurationCacheValueSourceIntegrationTest extends AbstractConfiguration
 
                 interface Parameters : ValueSourceParameters {
 
-                    @get:InputFile
+                    @InputFile
                     val propertiesFile: RegularFileProperty
 
-                    @get:Input
+                    @Input
                     val propertyName: Property<String>
                 }
 

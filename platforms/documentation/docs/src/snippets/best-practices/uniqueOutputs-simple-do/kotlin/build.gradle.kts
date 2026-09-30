@@ -1,7 +1,7 @@
 abstract class GreetingTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val type: Property<String>
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
     @TaskAction
@@ -13,9 +13,9 @@ abstract class GreetingTask : DefaultTask() {
 }
 
 abstract class ConsumerTask : DefaultTask() {
-    @get:InputDirectory
+    @InputDirectory
     abstract val inputDirectory: DirectoryProperty
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction

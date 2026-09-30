@@ -1,7 +1,7 @@
 // tag::task-class[]
 abstract class MyTask : DefaultTask() {
 
-    @get:Input
+    @Input
     abstract val x: Property<Int>
 
     @TaskAction

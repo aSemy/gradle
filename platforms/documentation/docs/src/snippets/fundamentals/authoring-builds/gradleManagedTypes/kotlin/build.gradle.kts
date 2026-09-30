@@ -3,7 +3,7 @@ plugins {
 }
 
 abstract class MyCustomTask : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 }
 

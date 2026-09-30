@@ -1,5 +1,5 @@
 abstract class Generator: DefaultTask() {
-    @get:Input
+    @Input
     abstract val properties: MapProperty<String, Int>
 
     @TaskAction

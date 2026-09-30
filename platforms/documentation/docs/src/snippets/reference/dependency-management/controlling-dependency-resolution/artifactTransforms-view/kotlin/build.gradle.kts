@@ -10,7 +10,7 @@ repositories {
 // The TestTransform class implements TransformAction,
 // transforming input JAR files into text files with specific content
 abstract class TestTransform : TransformAction<TransformParameters.None> {
-    @get:InputArtifact
+    @InputArtifact
     abstract val inputArtifact: Provider<FileSystemLocation>
 
     override fun transform(outputs: TransformOutputs) {

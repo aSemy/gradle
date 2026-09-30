@@ -1,5 +1,5 @@
 abstract class GenerateDataTask : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction
@@ -10,7 +10,7 @@ abstract class GenerateDataTask : DefaultTask() {
 
 // tag::do[]
 abstract class ProcessDataTask : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val source: RegularFileProperty // <1>
 
     @TaskAction

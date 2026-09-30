@@ -8,7 +8,7 @@ import org.gradle.api.tasks.TaskAction
 import java.io.File
 
 abstract class MyCreateFileTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val fileText: Property<String>
 
     @Input

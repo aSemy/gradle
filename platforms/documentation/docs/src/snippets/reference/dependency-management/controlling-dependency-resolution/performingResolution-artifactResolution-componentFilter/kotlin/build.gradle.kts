@@ -15,7 +15,7 @@ dependencies {
 
 abstract class ResolveFiles : DefaultTask() {
 
-    @get:InputFiles
+    @InputFiles
     abstract val files: ConfigurableFileCollection
 
     @TaskAction

@@ -50,7 +50,7 @@ class ConfigurationCacheKotlinLambdaIntegrationTest extends AbstractConfiguratio
 
                 abstract class LambdaTask : DefaultTask() {
 
-                    @get:Internal
+                    @Internal
                     lateinit var myProp: $type
 
                     @TaskAction

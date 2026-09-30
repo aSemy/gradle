@@ -1,9 +1,9 @@
 // tag::avoid[]
 abstract class GenerateReportTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val title: Property<String>
 
-    @get:OutputFile
+    @OutputFile
     abstract val output: RegularFileProperty
 
     @TaskAction

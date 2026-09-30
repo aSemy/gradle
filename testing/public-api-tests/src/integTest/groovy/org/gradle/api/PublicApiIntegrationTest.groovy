@@ -204,7 +204,7 @@ class PublicApiIntegrationTest extends AbstractIntegrationSpec implements JavaTo
             import org.gradle.api.tasks.TaskAction
 
             abstract class CustomTask : DefaultTask() {
-                @get:Input
+                @Input
                 abstract val mapValues: MapProperty<String, Int>
 
                 @TaskAction

@@ -1,10 +1,10 @@
 // tag::configurable-task[]
 abstract class ConfigurableTask : DefaultTask() {
 
-    @get:Input
+    @Input
     abstract val inputProperty: Property<String>
 
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     // Static Configuration: Inputs and Outputs defined in the task class

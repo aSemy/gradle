@@ -793,7 +793,7 @@ class ValidatePluginsPart2IntegrationTest extends AbstractIntegrationSpec implem
 
             @DisableCachingByDefault(because = "test task")
             abstract class MyTask : DefaultTask() {
-                @get:Nested
+                @Nested
                 var my$typeName: $typeName = $producer
 
                 @TaskAction

@@ -14,7 +14,7 @@ repositories {
 
 // tag::artifact-transform-imp[]
 abstract class MyTransform : TransformAction<TransformParameters.None> {
-    @get:InputArtifact
+    @InputArtifact
     abstract val inputArtifact: Provider<FileSystemLocation>
 
     override fun transform(outputs: TransformOutputs) {

@@ -17,18 +17,18 @@ buildscript {
 @CacheableTransform                                                          // <1>
 abstract class ClassRelocator : TransformAction<ClassRelocator.Parameters> {
     interface Parameters : TransformParameters {                             // <2>
-        @get:CompileClasspath                                                // <3>
+        @CompileClasspath                                                // <3>
         val externalClasspath: ConfigurableFileCollection
-        @get:Input
+        @Input
         val excludedPackage: Property<String>
     }
 
-    @get:Classpath                                                           // <4>
-    @get:InputArtifact
+    @Classpath                                                           // <4>
+    @InputArtifact
     abstract val primaryInput: Provider<FileSystemLocation>
 
-    @get:CompileClasspath
-    @get:InputArtifactDependencies                                           // <5>
+    @CompileClasspath
+    @InputArtifactDependencies                                           // <5>
     abstract val dependencies: FileCollection
 
     override

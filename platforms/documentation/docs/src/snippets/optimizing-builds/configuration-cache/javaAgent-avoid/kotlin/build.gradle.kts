@@ -1,6 +1,6 @@
 // tag::avoid[]
 abstract class VerifySignatureTask : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val artifact: RegularFileProperty
 
     @TaskAction

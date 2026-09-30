@@ -38,8 +38,8 @@ interface GreetProblemData : AdditionalData {
 abstract class GreetTask @Inject constructor(private val problems: Problems) : DefaultTask() {
 // end::problems-service[]
 
-    @get:Input
-    @get:Optional
+    @Input
+    @Optional
     abstract val recipient: Property<String>
 
 // tag::problems-id[]

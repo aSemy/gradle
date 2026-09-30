@@ -3,10 +3,10 @@ plugins {
 }
 
 abstract class GenerateReportTask : DefaultTask() {
-    @get:InputDirectory
+    @InputDirectory
     abstract val sourceDirectory: DirectoryProperty
 
-    @get:OutputFile
+    @OutputFile
     abstract val reportFile: RegularFileProperty
 
     @TaskAction

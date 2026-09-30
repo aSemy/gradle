@@ -30,10 +30,10 @@ abstract class GreetingPlugin : Plugin<Project> {
 }
 
 abstract class PluginGreetingTask : DefaultTask() {
-    @get:Internal
+    @Internal
     abstract val service: Property<GreetingService>
 
-    @get:Input
+    @Input
     abstract val greeting: Property<String>
 
     @TaskAction

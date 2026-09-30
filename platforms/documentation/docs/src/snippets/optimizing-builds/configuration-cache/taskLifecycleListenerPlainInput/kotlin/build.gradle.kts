@@ -3,10 +3,10 @@ import javax.inject.Inject
 // tag::plain-input-listener[]
 // A task type from a plugin that you cannot change
 abstract class StampBuildNumber : DefaultTask() {
-    @get:Input
+    @Input
     var buildNumber: String = "local" // <1>
 
-    @get:OutputFile
+    @OutputFile
     abstract val output: RegularFileProperty
 
     @TaskAction

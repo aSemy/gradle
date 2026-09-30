@@ -105,7 +105,7 @@ abstract class AbstractOptionIntegrationSpec extends AbstractIntegrationSpec imp
         String initialValue = optionType == 'boolean' ? 'false' : 'null'
         """
             abstract class SampleTask : DefaultTask() {
-                @get:Internal
+                @Internal
                 @set:Option("myProp", "Configures command line option 'myProp'.")
                 var myProp: $kotlinType = $initialValue
 
@@ -182,8 +182,8 @@ abstract class AbstractOptionIntegrationSpec extends AbstractIntegrationSpec imp
     String kotlinTaskWithSinglePropertyOption(String propertyType, String optionType) {
         """
             abstract class SampleTask : DefaultTask() {
-                @get:Internal
-                @get:Option("myProp", "Configures command line option 'myProp'.")
+                @Internal
+                @Option(option = "myProp", description = "Configures command line option 'myProp'.")
                 abstract val myProp: $propertyType<${kotlinType(optionType, false)}>
 
                 @TaskAction
@@ -247,8 +247,8 @@ abstract class AbstractOptionIntegrationSpec extends AbstractIntegrationSpec imp
     String kotlinTaskWithUnparameterizedPropertyOption(String propertyType) {
         """
             abstract class SampleTask : DefaultTask() {
-                @get:Internal
-                @get:Option("myProp", "Configures command line option 'myProp'.")
+                @Internal
+                @Option(option = "myProp", description = "Configures command line option 'myProp'.")
                 abstract val myProp: $propertyType
 
                 @TaskAction

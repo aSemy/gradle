@@ -18,15 +18,15 @@ import kotlin.text.isNotEmpty
 abstract class SlackTask : DefaultTask() {
 
     // The Slack bot token (usually starts with "xoxb-") used to authenticate the API request.
-    @get:Input
+    @Input
     abstract val token: Property<String>
 
     // The Slack channel name or ID (e.g., "#builds" or "C12345678") where the message will be sent.
-    @get:Input
+    @Input
     abstract val channel: Property<String>
 
     // The message content to be sent to the specified Slack channel.
-    @get:Input
+    @Input
     abstract val message: Property<String>
 
     /**

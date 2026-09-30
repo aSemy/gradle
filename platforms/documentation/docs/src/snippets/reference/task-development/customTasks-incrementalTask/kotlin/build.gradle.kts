@@ -1,14 +1,14 @@
 // tag::incremental-task[]
 public class IncrementalReverseTask : DefaultTask() {
 
-    @get:Incremental
-    @get:InputDirectory
+    @Incremental
+    @InputDirectory
     val inputDir: DirectoryProperty = project.objects.directoryProperty()
 
-    @get:OutputDirectory
+    @OutputDirectory
     val outputDir: DirectoryProperty = project.objects.directoryProperty()
 
-    @get:Input
+    @Input
     val inputProperty: RegularFileProperty = project.objects.fileProperty() // File input property
 
     @TaskAction

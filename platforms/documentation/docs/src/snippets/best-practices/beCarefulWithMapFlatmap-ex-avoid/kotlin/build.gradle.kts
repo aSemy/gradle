@@ -1,6 +1,6 @@
 // Task that generates a file
 abstract class GeneratorTask : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction
@@ -11,10 +11,10 @@ abstract class GeneratorTask : DefaultTask() {
 
 // Task that consumes the generated file
 abstract class ConsumerTask : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val inputFile: RegularFileProperty
 
-    @get:Input
+    @Input
     abstract val inputContent: Property<String>
 
     @TaskAction

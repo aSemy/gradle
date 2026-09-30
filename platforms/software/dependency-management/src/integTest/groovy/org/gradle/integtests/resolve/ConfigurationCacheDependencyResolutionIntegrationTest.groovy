@@ -1397,7 +1397,7 @@ class ConfigurationCacheDependencyResolutionIntegrationTest extends AbstractInte
 
 abstract class Summarize : TransformAction<TransformParameters.None> {
 
-    @get:InputArtifact
+    @InputArtifact
     abstract val inputArtifact: Provider<FileSystemLocation>
 
     override fun transform(outputs: TransformOutputs) {
@@ -1439,10 +1439,10 @@ val summarizedFiles = configurations.create("summarizedFiles") {
 
 abstract class CombineSummaries : DefaultTask() {
 
-    @get:InputFiles
+    @InputFiles
     abstract val inputSummaries: ConfigurableFileCollection
 
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction

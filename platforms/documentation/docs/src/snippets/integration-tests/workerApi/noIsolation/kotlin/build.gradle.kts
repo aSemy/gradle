@@ -21,7 +21,7 @@ abstract class ReverseFile @Inject constructor(val fileSystemOperations: FileSys
 // tag::task-implementation[]
 // The WorkerExecutor will be injected by Gradle at runtime
 abstract class ReverseFiles @Inject constructor(private val workerExecutor: WorkerExecutor) : SourceTask() {
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDir: DirectoryProperty
 
     @TaskAction

@@ -12,7 +12,7 @@ plugins {
 
 // tag::artifact-transform-unzip[]
 abstract class Unzip : TransformAction<TransformParameters.None> {          // <1>
-    @get:InputArtifact                                                      // <2>
+    @InputArtifact                                                      // <2>
     abstract val inputArtifact: Provider<FileSystemLocation>
 
     override
@@ -62,7 +62,7 @@ dependencies {
 
 abstract class ResolveFiles : DefaultTask() {
 
-    @get:InputFiles
+    @InputFiles
     abstract val files: ConfigurableFileCollection
 
     @TaskAction

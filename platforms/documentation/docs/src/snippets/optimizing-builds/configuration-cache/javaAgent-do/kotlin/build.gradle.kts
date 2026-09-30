@@ -10,7 +10,7 @@ abstract class VerifyWorkAction : WorkAction<VerifyWorkParameters> { // <1>
 }
 
 abstract class VerifySignatureTask : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val artifact: RegularFileProperty
 
     @get:Inject

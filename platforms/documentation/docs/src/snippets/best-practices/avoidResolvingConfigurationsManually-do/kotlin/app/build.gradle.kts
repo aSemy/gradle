@@ -8,7 +8,7 @@ dependencies {
 }
 
 abstract class GoodClasspathPrinter : DefaultTask() {
-    @get:InputFiles
+    @InputFiles
     abstract val classpath: ConfigurableFileCollection // <2>
 
     private fun calculateDigest(fileOrDirectory: File): Int {

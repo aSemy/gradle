@@ -646,7 +646,7 @@ For dependency tracking to work, task outputs should be directly annotated abstr
 =====
 [source,kotlin]
 ----
-@get:OutputFile
+@OutputFile
 abstract val outputFile: RegularFileProperty
 ----
 =====

@@ -10,9 +10,9 @@ java {
 }
 
 abstract class WriteJavaVersionTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val javaVersion: Property<String>
-    @get:OutputFile
+    @OutputFile
     abstract val output: RegularFileProperty
 
     @TaskAction

@@ -1,9 +1,9 @@
 // tag::do-this[]
 abstract class VersionTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val version: Property<String> // <1>
 
-    @get:OutputDirectory
+    @OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
     @TaskAction

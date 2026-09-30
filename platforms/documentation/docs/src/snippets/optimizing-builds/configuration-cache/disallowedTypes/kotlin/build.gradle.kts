@@ -5,7 +5,7 @@ plugins {
 // tag::task-type[]
 abstract class SomeTask : DefaultTask() {
 
-    @get:Input lateinit var sourceSet: SourceSet // <1>
+    @Input lateinit var sourceSet: SourceSet // <1>
 
     @TaskAction
     fun action() {

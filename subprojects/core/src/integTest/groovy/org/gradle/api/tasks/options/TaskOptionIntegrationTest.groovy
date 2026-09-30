@@ -473,9 +473,9 @@ Options
     private String optionInterface(String name, String option, String description) {
         currentDsl() == GradleDsl.KOTLIN ? """
             interface $name {
-                @get:Option("$option", "$description")
-                @get:Optional
-                @get:Input
+                @Option(option = "$option", description = "$description")
+                @Optional
+                @Input
                 val serial: Property<String>
             }
         """ : """
@@ -491,9 +491,9 @@ Options
     private String taskImplementing(String interfaces, String overridingOption = null, String overridingDescription = null) {
         if (currentDsl() == GradleDsl.KOTLIN) {
             String override = overridingOption == null ? '' : """
-                @get:Option("$overridingOption", "$overridingDescription")
-                @get:Optional
-                @get:Input
+                @Option(option = "$overridingOption", description = "$overridingDescription")
+                @Optional
+                @Input
                 abstract override val serial: Property<String>
             """
             return """

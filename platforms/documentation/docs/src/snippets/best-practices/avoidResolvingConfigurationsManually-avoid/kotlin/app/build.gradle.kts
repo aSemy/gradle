@@ -8,7 +8,7 @@ dependencies {
 }
 
 abstract class BadClasspathPrinter : DefaultTask() {
-    @get:InputFiles
+    @InputFiles
     var classpath: Set<File> = emptySet() // <2>
 
     private fun calculateDigest(fileOrDirectory: File): Int {

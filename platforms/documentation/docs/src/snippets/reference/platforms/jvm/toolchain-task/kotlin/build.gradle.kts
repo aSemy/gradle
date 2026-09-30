@@ -3,7 +3,7 @@ import javax.inject.Inject;
 // tag::custom-toolchain-task-with-java[]
 abstract class CustomTaskUsingToolchains : DefaultTask() {
 
-    @get:Nested
+    @Nested
     abstract val launcher: Property<JavaLauncher> // <1>
 
     init {

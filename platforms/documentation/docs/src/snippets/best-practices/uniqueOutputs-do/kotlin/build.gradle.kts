@@ -1,8 +1,8 @@
 // tag::do-this[]
 abstract class GreetingTask : DefaultTask() {
-    @get:Input
+    @Input
     abstract val type: Property<String>
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty // <1>
 
     @TaskAction
@@ -13,9 +13,9 @@ abstract class GreetingTask : DefaultTask() {
 }
 
 abstract class ConsumerTask : DefaultTask() {
-    @get:InputFile
+    @InputFile
     abstract val inputFile: RegularFileProperty // <2>
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction

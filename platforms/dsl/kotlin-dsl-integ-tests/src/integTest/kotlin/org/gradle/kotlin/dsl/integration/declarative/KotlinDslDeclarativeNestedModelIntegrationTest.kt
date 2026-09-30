@@ -84,14 +84,14 @@ class KotlinDslDeclarativeNestedModelIntegrationTest : AbstractDeclarativeKotlin
                 }
 
                 interface MyExtension : ${Definition::class.java.simpleName}<Model> {
-                    @get:Nested
+                    @Nested
                     val myNested: MyNested
                 }
 
                 interface MyNested {
                     val foo: Property<String>
 
-                    @get:Nested
+                    @Nested
                     val moreNested: MoreNested
                 }
 

@@ -1,5 +1,5 @@
 abstract class GenerateDataTask : DefaultTask() {
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     @TaskAction

@@ -9,14 +9,14 @@ var greeter = "Hello"
 
 @CacheableTask // <1>
 abstract class MyTask: DefaultTask() {
-    @get:Input
+    @Input
     abstract val firstName: Property<String>
-    @get:Input
+    @Input
     abstract val lastName: Property<String>
-    @get:Input
+    @Input
     abstract val greeting: Property<String>
 
-    @get:OutputFile
+    @OutputFile
     abstract val outputFile: RegularFileProperty
 
     private final val today = Instant.now() // <2>

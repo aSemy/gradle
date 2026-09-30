@@ -224,7 +224,7 @@ class KotlinPropertyAssignmentIntegTest extends AbstractProviderOperatorIntegrat
             ${kotlinTypesDefinition()}
 
             abstract class MyTask: DefaultTask() {
-                @get:Internal
+                @Internal
                 $inputDeclaration
 
                 @TaskAction

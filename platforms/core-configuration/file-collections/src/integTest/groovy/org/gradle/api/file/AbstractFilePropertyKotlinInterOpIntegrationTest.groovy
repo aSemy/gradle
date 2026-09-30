@@ -67,7 +67,7 @@ abstract class AbstractFilePropertyKotlinInterOpIntegrationTest extends Abstract
             import ${OutputFile.name}
 
             interface Params {
-                @get:OutputFile
+                @OutputFile
                 val outFile: RegularFileProperty
             }
         """

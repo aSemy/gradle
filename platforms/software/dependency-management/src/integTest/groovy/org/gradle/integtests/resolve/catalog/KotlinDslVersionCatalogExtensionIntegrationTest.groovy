@@ -440,10 +440,10 @@ class KotlinDslVersionCatalogExtensionIntegrationTest extends AbstractHttpDepend
     private void withCheckDeps() {
         buildKotlinFile << """
             abstract class CheckDeps: DefaultTask() {
-                @get:InputFiles
+                @InputFiles
                 abstract val files: ConfigurableFileCollection
 
-                @get:Input
+                @Input
                 abstract val expected: ListProperty<String>
 
                 @TaskAction

@@ -10,10 +10,10 @@ tasks.named<Javadoc>("javadoc") {
 // end::lazy-javadoc-destination[]
 
 abstract class VerifyJavadocDestination : DefaultTask() {
-    @get:Internal
+    @Internal
     abstract val destination: DirectoryProperty
 
-    @get:Internal
+    @Internal
     abstract val projectDirectory: DirectoryProperty
 
     @TaskAction

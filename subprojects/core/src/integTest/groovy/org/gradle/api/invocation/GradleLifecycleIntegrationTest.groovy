@@ -63,7 +63,7 @@ class GradleLifecycleIntegrationTest extends AbstractIntegrationSpec {
             '''
             file('src/main/kotlin/my-settings-plugin.settings.gradle.kts') << '''
                 abstract class CustomTask : DefaultTask() {
-                    @get:Input abstract val taskParameter: Property<String>
+                    @Input abstract val taskParameter: Property<String>
                     @TaskAction fun printParameter() {
                         println("The parameter is `${taskParameter.get()}`")
                     }
