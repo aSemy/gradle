@@ -22,6 +22,7 @@ import org.gradle.integtests.fixtures.AvailableJavaHomes
 import org.gradle.integtests.fixtures.jvm.JavaToolchainFixture
 import org.gradle.test.precondition.Requires
 import org.gradle.test.preconditions.TestExecutionPreconditions
+import spock.lang.Issue
 import org.gradle.test.preconditions.JdkVersionTestPreconditions
 
 import static org.gradle.integtests.fixtures.RepoScriptBlockUtil.mavenCentralRepositoryDefinition
@@ -126,6 +127,57 @@ class PublicApiIntegrationTest extends AbstractIntegrationSpec implements JavaTo
         expect:
         succeeds(":build-logic:test")
         succeeds(":customTask")
+    }
+
+    @Issue("https://github.com/gradle/gradle/issues/28459")
+    def "can compile Java task using property annotations against public API with -Werror"() {
+        buildFile "build-logic/build.gradle", configureApiWithPlugin('id("java-library")')
+        buildFile "build-logic/build.gradle", """
+            tasks.withType(JavaCompile).configureEach {
+                options.compilerArgs << "-Werror" << "-Xlint:all" << "-Xlint:-options" << "-Xlint:-serial" << "-Xlint:-try"
+            }
+        """
+
+        javaFile "build-logic/src/main/java/org/example/PublishedApiTestPlugin.java", """
+            package org.example;
+
+            import org.gradle.api.Plugin;
+            import org.gradle.api.Project;
+
+            public class PublishedApiTestPlugin implements Plugin<Project> {
+                @Override
+                public void apply(Project project) {
+                    project.getTasks().register("customTask", CustomTask.class, task -> task.getMessage().set("Hello from custom task"));
+                }
+            }
+        """
+        javaFile "build-logic/src/main/java/org/example/CustomTask.java", """
+            package org.example;
+
+            import org.gradle.api.DefaultTask;
+            import org.gradle.api.provider.Property;
+            import org.gradle.api.tasks.Input;
+            import org.gradle.api.tasks.Optional;
+            import org.gradle.api.tasks.TaskAction;
+
+            public abstract class CustomTask extends DefaultTask {
+                @Input
+                public abstract Property<String> getMessage();
+
+                @Input
+                @Optional
+                public abstract Property<String> getSuffix();
+
+                @TaskAction
+                public void customAction() {
+                    System.out.println(getMessage().get() + getSuffix().getOrElse(""));
+                }
+            }
+        """
+
+        expect:
+        succeeds(":customTask")
+        outputContains("Hello from custom task")
     }
 
     def "can compile Groovy plugin against public API and apply it"() {

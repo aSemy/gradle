@@ -46,6 +46,11 @@ dependencies {
     externalApi(libs.slf4jApi)
     // TODO Gradle 10: Remove Ant from the public API when we remove it from the buildscript classpath
     externalApi(libs.ant)
+    // Property annotations such as @Input carry a kotlin.annotation.Target meta-annotation, which
+    // javac warns about when kotlin-stdlib is missing, failing -Werror builds of Java plugins.
+    // The version is the oldest Kotlin Gradle supports (minimumSupported of updateKotlinVersions),
+    // so that it never raises the kotlin-stdlib of a plugin compiled with an older Kotlin.
+    externalApi("org.jetbrains.kotlin:kotlin-stdlib:2.0.0")
 
     // Modules that are part of the legacy gradleApi() dependency
     // See DependencyClassPathProvider and DependencyClassPathNotationConverter
@@ -63,6 +68,11 @@ dependencies {
     legacyExternalApi(libs.nativePlatform)
     legacyExternalApi(libs.log4jToSlf4j)
     legacyExternalApi(libs.jetbrainsAnnotations)
+}
+
+// Publish kotlin-stdlib at its declared version rather than the version the distribution uses.
+configurations.externalRuntimeClasspath {
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
 }
 
 val testRepoLocation = layout.buildDirectory.dir("repos/test")
