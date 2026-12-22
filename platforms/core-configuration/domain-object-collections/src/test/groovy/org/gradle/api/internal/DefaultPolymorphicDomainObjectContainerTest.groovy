@@ -347,10 +347,10 @@ class DefaultPolymorphicDomainObjectContainerTest extends AbstractPolymorphicDom
         def expectedSchema = [
             mike: "DefaultPolymorphicDomainObjectContainerTest.Person",
             fred: "DefaultPolymorphicDomainObjectContainerTest.Person",
-            alice: "DefaultPolymorphicDomainObjectContainerTest.Person", // TODO: Should be AgeAwarePerson
+            alice: "DefaultPolymorphicDomainObjectContainerTest.AgeAwarePerson",
             kate: "DefaultPolymorphicDomainObjectContainerTest.Person",
             bob: "DefaultPolymorphicDomainObjectContainerTest.Person",
-            mary: "DefaultPolymorphicDomainObjectContainerTest.Person", // TODO should be AgeAwarePerson
+            mary: "DefaultPolymorphicDomainObjectContainerTest.AgeAwarePerson",
             john: "DefaultPolymorphicDomainObjectContainerTest.Person",
             janis: "DefaultPolymorphicDomainObjectContainerTest.Person", // TODO could be AgeAwarePerson
             robert: "DefaultPolymorphicDomainObjectContainerTest.Person" // TODO could be DefaultCtorNamedPerson
@@ -376,6 +376,40 @@ class DefaultPolymorphicDomainObjectContainerTest extends AbstractPolymorphicDom
         container.getByName("alice")
         then: "schema is the same"
         assertSchemaIs(expectedSchema)
+    }
+
+    def "schema reports the requested type, not the bound implementation type"() {
+        given:
+        container.registerBinding(CtorNamedPerson, DefaultCtorNamedPerson)
+
+        when:
+        container.register("alice", CtorNamedPerson)
+        container.create("mary", CtorNamedPerson)
+
+        then:
+        assertSchemaIs(alice: "DefaultPolymorphicDomainObjectContainerTest.CtorNamedPerson", mary: "DefaultPolymorphicDomainObjectContainerTest.CtorNamedPerson")
+
+        when:
+        container.getByName("alice")
+
+        then:
+        assertSchemaIs(alice: "DefaultPolymorphicDomainObjectContainerTest.CtorNamedPerson", mary: "DefaultPolymorphicDomainObjectContainerTest.CtorNamedPerson")
+    }
+
+    def "schema forgets the requested type of a removed element"() {
+        given:
+        container.registerFactory(AgeAwarePerson, { new DefaultAgeAwarePerson(name: it) } as NamedDomainObjectFactory)
+
+        when:
+        container.register("alice", AgeAwarePerson)
+        container.create("mary", AgeAwarePerson)
+        container.remove(container.named("alice"))
+        container.remove(container.getByName("mary"))
+        container.add(new DefaultAgeAwarePerson(name: "alice"))
+        container.add(new DefaultAgeAwarePerson(name: "mary"))
+
+        then:
+        assertSchemaIs(alice: "DefaultPolymorphicDomainObjectContainerTest.Person", mary: "DefaultPolymorphicDomainObjectContainerTest.Person")
     }
 
     def "can find elements added by rules"() {

@@ -15,12 +15,17 @@
  */
 package org.gradle.api.internal;
 
+import com.google.common.collect.Iterables;
 import groovy.lang.Closure;
 import org.gradle.api.Action;
 import org.gradle.api.InvalidUserDataException;
+import org.gradle.api.Named;
+import org.gradle.api.NamedDomainObjectCollectionSchema;
 import org.gradle.api.NamedDomainObjectContainer;
 import org.gradle.api.NamedDomainObjectProvider;
 import org.gradle.api.Namer;
+import org.gradle.api.internal.provider.ProviderInternal;
+import org.gradle.api.reflect.TypeOf;
 import org.gradle.internal.Cast;
 import org.gradle.internal.Transformers;
 import org.gradle.internal.metaobject.AbstractDynamicObject;
@@ -31,12 +36,21 @@ import org.gradle.internal.reflect.Instantiator;
 import org.gradle.util.internal.ConfigureUtil;
 import org.jspecify.annotations.Nullable;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public abstract class AbstractPolymorphicDomainObjectContainer<T>
         extends AbstractNamedDomainObjectContainer<T> implements PolymorphicDomainObjectContainerInternal<T> {
 
     private final ContainerElementsDynamicObject elementsDynamicObject = new ContainerElementsDynamicObject();
+
+    /**
+     * The type requested for each element created by {@code create(name, type)} or {@code register(name, type)}.
+     * <p>
+     * The schema reports this type, not the type of the instance, so that the schema stays the same
+     * when an element is realized and does not expose an implementation type bound with {@code registerBinding}.
+     */
+    private final Map<String, Class<?>> requestedTypes = new HashMap<>();
 
     protected AbstractPolymorphicDomainObjectContainer(Class<T> type, Instantiator instantiator, Namer<? super T> namer, CollectionCallbackActionDecorator callbackDecorator) {
         super(type, instantiator, namer, callbackDecorator);
@@ -64,7 +78,10 @@ public abstract class AbstractPolymorphicDomainObjectContainer<T>
         assertCanMutate("create(String, Class, Action)");
         assertElementNotPresent(name);
         U object = doCreate(name, type);
-        add(object);
+        requestedTypes.put(name, type);
+        if (!add(object)) {
+            requestedTypes.remove(name);
+        }
         if (configuration != null) {
             configuration.execute(object);
         }
@@ -88,8 +105,45 @@ public abstract class AbstractPolymorphicDomainObjectContainer<T>
         NamedDomainObjectProvider<U> provider = Cast.uncheckedCast(
             getInstantiator().newInstance(NamedDomainObjectCreatingProvider.class, AbstractPolymorphicDomainObjectContainer.this, name, type, configurationAction)
         );
+        requestedTypes.put(name, type);
         addLater(provider);
         return provider;
+    }
+
+    @Override
+    protected void didRemove(T t) {
+        super.didRemove(t);
+        requestedTypes.remove(getNamer().determineName(t));
+    }
+
+    @Override
+    protected void didRemove(ProviderInternal<? extends T> t) {
+        super.didRemove(t);
+        if (t instanceof Named) {
+            requestedTypes.remove(((Named) t).getName());
+        }
+    }
+
+    @Override
+    public void clear() {
+        super.clear();
+        requestedTypes.clear();
+    }
+
+    @Override
+    public NamedDomainObjectCollectionSchema getCollectionSchema() {
+        return () -> Iterables.transform(getNames(), name -> new NamedDomainObjectCollectionSchema.NamedDomainObjectSchema() {
+            @Override
+            public String getName() {
+                return name;
+            }
+
+            @Override
+            public TypeOf<?> getPublicType() {
+                Class<?> requestedType = requestedTypes.get(name);
+                return TypeOf.typeOf(requestedType != null ? requestedType : getType());
+            }
+        });
     }
 
     // Cannot be private due to reflective instantiation

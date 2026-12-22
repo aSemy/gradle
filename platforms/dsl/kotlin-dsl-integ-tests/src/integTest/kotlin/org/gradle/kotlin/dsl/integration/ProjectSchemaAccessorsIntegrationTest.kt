@@ -31,6 +31,7 @@ import org.hamcrest.CoreMatchers.containsString
 import org.hamcrest.CoreMatchers.not
 import org.hamcrest.MatcherAssert.assertThat
 import org.junit.Test
+import spock.lang.Issue
 import java.io.File
 
 
@@ -1157,6 +1158,69 @@ class ProjectSchemaAccessorsIntegrationTest : AbstractKotlinIntegrationTest() {
         )
 
         build("help")
+    }
+
+    @Test
+    @Issue("https://github.com/gradle/gradle/issues/24972")
+    fun `accessors to existing elements of polymorphic containers have the requested element type`() {
+
+        withKotlinBuildSrc()
+        withFile(
+            "buildSrc/src/main/kotlin/Shapes.kt",
+            """
+            import org.gradle.api.Named
+            import org.gradle.api.provider.Property
+            import javax.inject.Inject
+
+            interface Shape : Named
+
+            abstract class Circle @Inject constructor(private val name: String) : Shape {
+                abstract val radius: Property<Int>
+                override fun getName() = name
+            }
+
+            abstract class Square @Inject constructor(private val name: String) : Shape {
+                abstract val side: Property<Int>
+                override fun getName() = name
+            }
+            """
+        )
+        withFile(
+            "buildSrc/src/main/kotlin/my-plugin.gradle.kts",
+            """
+            val shapes = objects.polymorphicDomainObjectContainer(Shape::class)
+            shapes.registerBinding(Circle::class.java, Circle::class.java)
+            shapes.registerBinding(Square::class.java, Square::class.java)
+            shapes.register<Circle>("circle")
+            shapes.create<Square>("square")
+            extensions.add("shapes", shapes)
+            """
+        )
+
+        withBuildScript(
+            """
+            plugins {
+                `my-plugin`
+            }
+
+            shapes {
+                circle {
+                    radius = 2
+                }
+                square {
+                    side = 3
+                }
+            }
+
+            println("circle: " + shapes.circle.get().radius.get())
+            println("square: " + shapes.square.get().side.get())
+            """
+        )
+
+        build("help").apply {
+            assertThat(output, containsString("circle: 2"))
+            assertThat(output, containsString("square: 3"))
+        }
     }
 
     @Test

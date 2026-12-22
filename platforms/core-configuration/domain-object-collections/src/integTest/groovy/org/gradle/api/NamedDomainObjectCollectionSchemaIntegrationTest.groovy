@@ -17,6 +17,7 @@
 package org.gradle.api
 
 import org.gradle.integtests.fixtures.AbstractIntegrationSpec
+import spock.lang.Issue
 
 class NamedDomainObjectCollectionSchemaIntegrationTest extends AbstractIntegrationSpec {
     def setup() {
@@ -63,6 +64,48 @@ class NamedDomainObjectCollectionSchemaIntegrationTest extends AbstractIntegrati
                         "foo": "PubType",
                         "bar": "PubType",
                         "baz": "PubType",
+                    )
+                }
+            }
+        """
+        expect:
+        succeeds("assertSchema")
+    }
+
+    @Issue("https://github.com/gradle/gradle/issues/24972")
+    def "collection schema from polymorphic container presents the requested element type"() {
+        buildFile """
+            apply plugin: 'java'
+
+            interface Shape extends Named {}
+            interface Circle extends Shape {}
+            abstract class DefaultCircle implements Circle {
+                String name
+                @Inject
+                DefaultCircle(String name) {
+                    this.name = name
+                }
+            }
+            def shapes = project.objects.polymorphicDomainObjectContainer(Shape)
+            shapes.registerBinding(Circle, DefaultCircle)
+            shapes.register("lazy", Circle)
+            shapes.register("realized", Circle).get()
+            shapes.create("eager", Circle)
+
+            testing.suites.register("integTest", JvmTestSuite)
+
+            task assertSchema {
+                def shapesSchema = provider { SchemaUtils.extractSchema(shapes) }
+                def suitesSchema = provider { SchemaUtils.extractSchema(testing.suites) }
+                doLast {
+                    SchemaUtils.assertSchemaIs(shapesSchema.get(),
+                        "lazy": "Circle",
+                        "realized": "Circle",
+                        "eager": "Circle",
+                    )
+                    SchemaUtils.assertSchemaIs(suitesSchema.get(),
+                        "test": "JvmTestSuite",
+                        "integTest": "JvmTestSuite",
                     )
                 }
             }
